@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taiwanese TWAS Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,600&display=swap">
+<style>
+:root{
+  --paper:#fff; --ink:#1a2a20; --mute:#55645a; --hair:#dfe7e1; --line:#b9c8bd;
+  --acc:#2c6a3a; --acc-d:#1f5230; --bar:#387040; --tint:#edf5ee; --sel:#dff0e2; --hover:#f3f8f4;
+  --cjk:"Noto Sans TC";
+  --sans:"Inter",var(--cjk),system-ui,sans-serif;
+  --serif:"Source Serif 4",var(--cjk),Georgia,serif;
+  color-scheme:light;
+}
+:root:lang(ja){--cjk:"Noto Sans JP"} :root:lang(ko){--cjk:"Noto Sans KR"}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gut{width:100%;max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top .gut{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.top{border-bottom:3px solid var(--bar)}
+.home{display:block;border-radius:4px}
+.logo{display:block;width:min(260px,62vw);height:auto}
+.acts{display:flex;gap:8px;align-items:center}
+.abtn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:7px 12px;font-size:.86rem;font-weight:500}
+.abtn:hover{border-color:var(--acc);color:var(--acc)}
+.lang{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;margin:0;padding:4px;list-style:none;min-width:150px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgb(20 50 30/.16)}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:4px;font-size:.88rem}
+.menu button:hover{background:var(--tint)}
+.menu button[aria-checked="true"]{font-weight:600;color:var(--acc)}
+.title{padding-top:22px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;margin:0;text-wrap:balance}
+.dek{margin:8px 0 0;color:var(--mute);max-width:100ch;line-height:1.6}
+.thead{display:flex;gap:16px 36px;align-items:center}
+.ttext{min-width:0}
+.tw-map{flex:none;margin-left:auto;width:auto;height:112px}
+.tw-map g{fill:#5f9e6e;stroke:var(--acc-d);stroke-width:1.4;stroke-linejoin:round}
+@media (max-width:560px){.tw-map{height:84px}.thead{gap:12px;align-items:flex-start}}
+.topnav{display:flex;gap:4px 22px;margin-top:14px;flex-wrap:wrap}
+.topnav button{border:0;background:none;padding:7px 0;color:var(--mute);border-bottom:3px solid transparent;font-weight:500}
+.topnav button:hover{color:var(--ink)}
+.topnav button[aria-current="page"]{color:var(--acc);border-color:var(--acc);font-weight:600}
+.sband{background:var(--tint);border-block:1px solid var(--hair);padding-block:20px}
+.sh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:8px}
+.slabel{font-weight:600}
+.sform{display:flex;gap:8px;position:relative}
+.sbox{flex:1;min-width:0;position:relative}
+.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.sbox input{width:100%;height:50px;padding:0 44px;border:2px solid var(--acc);border-radius:8px;background:var(--paper);font-size:1.02rem}
+.sbox input::placeholder{color:#748279}
+.sbox input:focus{outline:0;box-shadow:0 0 0 4px rgb(44 106 58/.2)}
+.clr{position:absolute;right:8px;top:9px;width:32px;height:32px;border:0;background:none;border-radius:50%;font-size:1.2rem;line-height:1;color:var(--mute)}
+.clr:hover{background:var(--tint)}
+.go{height:50px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;padding:0 24px}
+.go:hover{background:var(--acc-d)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgb(20 50 30/.18);max-height:380px;overflow:auto;padding:6px}
+.sugg .gh{display:flex;justify-content:space-between;gap:12px;font-size:.74rem;color:var(--mute);font-weight:600;padding:8px 10px 3px}
+.opt{padding:8px 10px;border-radius:5px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.opt small{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt:hover,.opt[aria-selected="true"]{background:var(--sel)}
+.nom{padding:10px;color:var(--mute)}
+.eg{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font-size:.84rem;color:var(--mute)}
+.eg button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;color:var(--ink)}
+.eg button:hover{border-color:var(--acc);color:var(--acc)}
+.ask{margin:0;font-size:.88rem}
+.lk{border:0;background:none;padding:0;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lk:hover{color:var(--acc-d)}
+.serr{margin:8px 0 0;color:#9b2c22;font-size:.86rem}
+.rhead{display:flex;flex-wrap:wrap-reverse;align-items:flex-end;gap:8px 16px;border-bottom:2px solid var(--bar);margin-top:14px}
+.rtabs{display:flex;flex-wrap:wrap;gap:2px 24px}
+.rtabs button{border:0;background:none;padding:9px 0;margin-bottom:-2px;border-bottom:3px solid transparent;color:var(--mute);font-weight:500}
+.rtabs button[aria-selected="true"]{color:var(--acc);border-color:var(--acc);font-weight:600}
+.rtabs span{font-variant-numeric:tabular-nums;font-weight:400;margin-left:5px}
+#view{padding-block:18px 36px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:18px;min-height:34px}
+.pap{display:flex;flex-wrap:wrap;align-items:center;margin-left:auto;padding:4px 0 6px;gap:8px 10px;font-size:.86rem}
+.pap b{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--acc);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--acc);padding:5px 14px;font-size:.84rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.seg button:focus-visible{outline-offset:-3px;outline-color:#8fc79b}
+.pap .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.info{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--acc);font-size:.8rem;padding:3px 10px 3px 5px}
+.info:hover{border-color:var(--acc)}
+.info .ic{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:.68rem;font-weight:700;font-style:italic;font-family:Georgia,serif}
+.dbody{padding:4px 18px 20px;font-size:.9rem;line-height:1.6;border-top:1px solid var(--hair)}
+.dbody p{margin:8px 0}
+.dbody h3{font-size:.92rem;color:var(--acc);margin:16px 0 0}
+.dbody .dcite{margin-top:16px;font-size:.84rem;color:var(--mute)}
+.ppl{max-width:680px}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px}
+@media (min-width:1180px){.grid{grid-template-columns:minmax(0,1fr) 380px}}
+.grid.noprof{grid-template-columns:minmax(0,1fr)}
+@media (max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tw{overflow-x:auto}
+.t{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+.t th{background:var(--tint);border-top:2px solid var(--bar);border-bottom:1px solid var(--line);text-align:left;font-weight:600;padding:7px 6px;vertical-align:top;white-space:nowrap}
+.t th select{display:block;margin-top:4px;max-width:140px;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:3px 4px;font-size:.78rem;font-weight:400}
+.t th .gfil{display:block;margin-top:4px;width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:3px 5px;font-size:.78rem;font-weight:400}
+.t td{padding:6px 6px;border-bottom:1px solid var(--hair);white-space:nowrap;vertical-align:top}
+.t td.wrap{white-space:normal;min-width:130px}
+.t .tn{display:inline-block;max-width:13em}
+@media (min-width:1100px){.t th.tcol{width:calc(13em + 12px)}}
+.t.snpt th{white-space:normal}
+.t.snpt thead th{white-space:pre-line}
+:lang(ko) .t.snpt th,:lang(ja) .t.snpt thead th{word-break:keep-all}
+@media (min-width:940.02px) and (max-width:1099.98px){.grid:not(.noprof) .t th,.grid:not(.noprof) .t td{padding-left:4px;padding-right:4px}.grid:not(.noprof) .t td.wrap{min-width:96px}.grid:not(.noprof) .t th select{max-width:104px}}
+@media (min-width:940.02px) and (max-width:999.98px){.grid:not(.noprof) .t{font-size:.76rem}.grid:not(.noprof) .t th{white-space:normal;word-break:keep-all}.grid:not(.noprof) .t td.wrap{min-width:88px}.grid:not(.noprof) .t th select{max-width:92px}}
+.t .n{text-align:right}
+.t tr[data-sel]{cursor:pointer}
+.t tr[data-sel]:hover{background:var(--hover)}
+.t tr.on,.t tr.on:hover{background:var(--sel)}
+.t tr[data-sel]:focus-visible{outline-offset:-2px}
+.t i,.gname{font-style:italic;font-family:"Source Serif 4",Georgia,serif}
+.cs{font-weight:700}
+.ph{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:999px;font-size:.77rem;border:1px solid var(--pl);background:color-mix(in srgb,var(--pl) 28%,#fff);white-space:nowrap}
+.ph::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pd);flex:none}
+.flag{font-size:.76rem;padding:1px 7px;border-radius:4px}
+.flag.ok{background:#e0f0e3;color:#1f5f30}.flag.no{background:#fbeadb;color:#82430f}
+.foot{font-size:.79rem;color:var(--mute);line-height:1.65;max-width:105ch;margin:12px 0 0}
+.empty{background:var(--tint);border-radius:8px;padding:18px;color:var(--ink);max-width:70ch}
+.btn{border:1px solid var(--acc);background:var(--paper);color:var(--acc);border-radius:6px;padding:6px 12px;font-size:.84rem;font-weight:500}
+.btn:hover{background:var(--tint)}
+.btn.sm{padding:1px 7px;font-size:.74rem;border-radius:4px;margin-left:4px}
+.side{border-left:1px solid var(--hair);padding-left:18px;min-width:0}
+@media (max-width:940px){.side{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:14px}}
+.side .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--mute)}
+.x{border:0;background:none;width:30px;height:30px;border-radius:50%;font-size:1.2rem;line-height:1;color:var(--mute)}
+.x:hover{background:var(--tint)}
+.side h2{font-size:1.8rem;font-weight:600;margin:0 0 6px;line-height:1.2}
+.side h3{font-size:.82rem;font-weight:600;color:var(--acc);margin:16px 0 0}
+.dl{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:6px 12px;font-size:.85rem;margin:8px 0 0}
+@media (min-width:1180px),(min-width:480px) and (max-width:940px){.dl{grid-template-columns:minmax(0,11.25em) minmax(0,1fr)}}
+.dl dt{color:var(--mute);font-size:.78rem;padding-top:1px}.dl dd{margin:0;overflow-wrap:anywhere}
+.zc{font-weight:600;padding:1px 7px;border-radius:4px}.zu{background:#fbe6e4;color:#9b2c22}.zd{background:#e3ebfa;color:#23408e}
+@media (min-width:940.02px) and (max-width:1179.98px){.gid{font-size:.8rem}}
+.als{border-collapse:collapse;width:100%;margin-top:4px;font-size:.84rem;font-variant-numeric:tabular-nums}
+.als th{font-weight:400;font-size:.78rem;color:var(--mute);text-align:left;padding:3px 0}
+.als td{border-top:1px solid var(--hair);padding:4px 0}
+.als .n{text-align:right;padding-left:10px;white-space:nowrap}
+@media (min-width:1180px),(max-width:940px){.als th.n{width:68px}.als th.n:last-child{width:92px}}
+.als tr[data-go]{cursor:pointer}
+.als tr[data-go] td:first-child{color:var(--acc)}
+.als tr[data-go]:hover{background:var(--hover)}
+.als tr[data-go]:hover td:first-child{text-decoration:underline;text-underline-offset:3px}
+.als tr[data-go]:focus-visible{outline-offset:-2px}
+.side ul{margin:6px 0 0;padding-left:1.1em;font-size:.84rem}
+.gsd summary{cursor:pointer;font-size:.84rem;padding:3px 0}
+.pop h2{font-size:1.2rem;margin:0 0 8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pop + .pop{margin-top:32px}
+.phh{font-weight:600}
+#view > .phh{display:flex;align-items:center;min-height:34px;margin-bottom:18px}
+.rt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-left:auto}
+.sub{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:18px}
+.t tbody th{background:none;border-top:0;border-bottom:1px solid var(--hair);font-weight:500;padding:6px}
+.t .grp th{background:var(--paper);border-top:0;padding:12px 6px 6px;color:var(--acc);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px 32px;margin-top:18px}
+.fig{overflow-x:auto;border:1px solid var(--hair);border-radius:8px;padding:18px}
+.wf{position:relative;width:1180px;height:366px;margin:0 auto;font-size:12.5px;line-height:1.28}
+.wf svg{position:absolute;inset:0}
+.wf svg path{fill:none;stroke:#3c5244;stroke-width:1.4}
+.wf svg path.ha{fill:var(--bar);stroke:#24482a;stroke-width:1.1;stroke-linejoin:round}
+.wf svg text{font-family:var(--sans);font-size:11.5px;font-style:italic;fill:var(--mute)}
+.wb{position:absolute;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #3c5244;background:var(--paper);padding:2px 6px;height:52px}
+.wb b{font-weight:600}
+.wb.h{background:var(--bar);border-color:var(--bar);color:#fff;font-weight:600;height:32px}
+.pbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px;font-size:.88rem}
+.pbar input{flex:1 1 260px;max-width:420px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.pbar select{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 10px;max-width:100%}
+.lk.rq{font-weight:400}
+.pgr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:16px;font-size:.86rem;font-variant-numeric:tabular-nums}
+.pgr button{border:1px solid var(--line);background:var(--paper);border-radius:6px;min-width:36px;padding:6px 10px}
+.pgr button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.pgr button[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pgr button:disabled{color:#98a59c;cursor:not-allowed}
+.apg{margin-top:8px;gap:4px;font-size:.8rem}
+.apg button{min-width:30px;padding:3px 8px}
+.tc{margin:0;position:relative}
+.tlg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.82rem;color:var(--mute);margin-bottom:8px}
+.tlg span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:10px;border-radius:2px;background:#86998c}.sw.s{background:var(--acc)}
+.th{width:18px;border-top:2px dashed var(--ink)}
+.tg{position:relative;font-size:.8rem;--c1:minmax(120px,270px);--c3:82px}
+.tr,.ov{display:grid;grid-template-columns:var(--c1) minmax(0,1fr) var(--c3);gap:0 12px;align-items:center}
+.tr{min-height:20px}
+.tr[data-bar]:hover{background:var(--sel)}
+.tr.hd{background:var(--tint);border-top:2px solid var(--bar);border-bottom:1px solid var(--line);font-weight:600;min-height:32px;padding:0 0 0 6px}
+.tr.hd em{font-style:normal}
+.tr.hd sub{font-size:.75em;line-height:0}
+.tl{padding-left:6px;line-height:1.2}
+.tk{position:relative;height:12px}
+.tbar{position:absolute;left:0;top:0;bottom:0;min-width:1px;border-radius:0 4px 4px 0;background:#86998c}
+.tbar.s{background:var(--acc)}
+.tg .n{text-align:right;font-variant-numeric:tabular-nums;padding-right:6px}
+.tr.ft{min-height:24px;color:var(--mute)}
+.tr .ax{position:relative;height:18px}
+.tr.ft .ax b{position:absolute;transform:translateX(-50%);font-weight:400;font-variant-numeric:tabular-nums}
+.ov{position:absolute;left:0;right:0;top:33px;bottom:24px;pointer-events:none}
+.gr{position:relative;height:100%}
+.gr u{position:absolute;top:0;bottom:0;width:1px;background:rgb(26 42 32/.09)}
+.gr s{position:absolute;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.tip{position:absolute;z-index:15;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgb(20 50 30/.2);padding:7px 10px;font-size:.8rem;line-height:1.45;max-width:260px}
+@media (max-width:560px){.tg{--c1:112px;--c3:66px;font-size:.74rem}.tr,.ov{gap:0 8px}}
+.prose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prose section{border:1px solid var(--hair);border-radius:8px;padding:16px 20px}
+.prose section:first-child{grid-column:1/-1}
+.prose h2{font-size:1.05rem;color:var(--acc);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
+.prose p{margin:0;line-height:1.7}
+.prose ul{padding-left:1.25em;margin:0}
+.prose li{line-height:1.65}
+.prose li+li{margin-top:8px}
+@media (max-width:940px){.prose{grid-template-columns:1fr}}
+footer{background:var(--bar);color:#fff;font-size:.86rem}
+footer .gut{padding-block:18px 22px;line-height:1.8}
+footer p{margin:0}
+footer .note{opacity:.9;font-size:.78rem;margin-top:6px}
+dialog{border:0;border-radius:10px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 20px 60px rgb(10 40 20/.35)}
+dialog::backdrop{background:rgb(15 40 25/.45)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 0}
+.dt{font-size:1.1rem;margin:0 0 10px}
+.df{padding:14px 18px 20px;display:grid;gap:14px;border-top:1px solid var(--hair)}
+.fld{display:grid;gap:5px;min-width:0}
+.fld > label,.fld > .lb{font-weight:600;font-size:.88rem}
+.fld input[type=text],.fld input[type=email],.fld textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff}
+.fld textarea{min-height:150px;resize:vertical}
+.hint{font-size:.8rem;color:var(--mute)}
+.err{font-size:.82rem;color:#9b2c22}
+.msg{background:var(--tint);border-radius:6px;padding:10px 12px;font-size:.88rem}
+.pbtn{border:0;background:var(--acc);color:#fff;border-radius:6px;padding:10px 20px;font-weight:600;justify-self:start}
+.pbtn:hover{background:var(--acc-d)}
+.ms summary{border:1px solid var(--line);border-radius:6px;padding:9px 10px;cursor:pointer}
+.ms[open] summary{border-radius:6px 6px 0 0}
+.ms .in{border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:8px}
+.ms .ls{max-height:190px;overflow:auto;margin-top:6px}
+.ms label{display:flex;gap:8px;align-items:center;padding:4px;font-size:.88rem;border-radius:4px}
+.ms label:hover{background:var(--tint)}
+.ms input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--tint);border-radius:999px;font-size:.78rem;padding:2px 9px}
+.psug{border:1px solid var(--line);border-radius:6px;max-height:170px;overflow:auto}
+.psug button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:6px 10px;font-size:.86rem}
+.psug button:hover,.psug button:focus-visible{background:var(--sel)}
+.psug small{color:var(--mute);white-space:nowrap}
+@media (max-width:560px){.go{padding:0 14px}.top .gut{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="gut"><a class="home" id="home" href="#workflow"><img class="logo" src="__LOGO__" width="1024" height="305" alt="國立臺灣大學流行病學與預防醫學研究所 Institute of Epidemiology and Preventive Medicine, National Taiwan University"></a>
+  <div class="acts"><button class="abtn" id="contact-btn"></button><button class="abtn" id="req-btn"></button><div class="lang"><button class="abtn" id="lang-btn" aria-haspopup="menu" aria-expanded="false"></button><ul class="menu" id="lang-menu" role="menu" hidden></ul></div></div></div></header>
+<main>
+  <div class="gut title"><div class="thead"><div class="ttext"><h1 id="h1"></h1><p class="dek" id="dek"></p></div><svg class="tw-map" viewBox="0 0 140 206" role="img" id="twmap"><g><path d="M112.7 4.6C114.0 4.7 116.9 6.8 118.0 7.5C119.1 8.3 119.8 9.1 120.6 9.9C121.5 10.6 122.8 12.1 123.8 12.8C124.9 13.4 126.8 14.2 128.1 14.5C129.4 14.8 131.6 14.1 132.9 15.1C134.2 16.1 137.0 20.4 137.1 21.5C137.3 22.5 134.8 21.9 133.9 22.6C133.1 23.4 132.0 25.6 131.3 26.7C130.5 27.8 129.2 28.8 128.6 30.2C128.1 31.6 127.6 34.8 127.6 36.5C127.6 38.3 128.2 41.0 128.6 42.3C129.0 43.7 130.1 44.6 130.2 45.8C130.3 47.1 129.8 49.7 129.2 51.0C128.5 52.4 126.6 53.6 126.0 55.1C125.4 56.6 125.7 59.7 124.9 61.5C124.1 63.2 121.6 65.9 120.6 67.3C119.7 68.7 119.0 69.8 118.5 71.3C118.1 72.9 117.7 76.8 117.5 78.3C117.2 79.8 117.3 80.1 116.9 81.8C116.5 83.4 115.5 87.1 114.8 89.9C114.1 92.7 112.8 98.5 112.1 101.5C111.5 104.5 111.2 108.0 110.5 110.8C109.9 113.5 108.8 117.7 107.9 120.6C107.0 123.6 105.3 128.8 104.2 131.7C103.0 134.6 101.2 138.8 99.9 140.9C98.6 143.1 96.1 145.1 95.1 146.7C94.1 148.4 94.1 151.0 93.0 152.5C91.9 154.1 89.0 156.4 87.7 157.8C86.4 159.1 84.8 160.1 84.0 161.8C83.1 163.6 82.6 167.8 81.8 169.9C81.1 172.1 79.3 174.8 78.7 176.9C78.1 179.0 77.8 182.1 77.6 184.4C77.4 186.8 77.3 190.7 77.1 193.1C76.9 195.5 76.6 200.2 76.3 201.3C75.9 202.3 74.9 201.0 74.4 200.7C73.9 200.3 73.4 198.9 72.8 198.9C72.2 198.9 70.7 201.1 70.2 200.7C69.6 200.3 69.4 197.4 69.1 196.0C68.8 194.7 68.4 193.1 68.0 191.4C67.7 189.7 66.9 186.3 66.4 184.4C66.0 182.6 65.5 180.0 64.8 178.6C64.2 177.2 62.9 175.8 61.7 174.6C60.4 173.3 57.3 171.0 55.8 169.9C54.3 168.9 52.5 168.3 51.0 167.0C49.5 165.8 46.3 163.1 45.2 161.2C44.0 159.4 43.7 156.2 43.1 154.3C42.4 152.4 41.1 150.0 40.4 147.9C39.7 145.8 39.2 141.9 38.3 139.8C37.4 137.6 34.5 134.7 34.0 132.8C33.6 130.9 34.5 128.5 35.1 126.4C35.6 124.4 37.3 120.6 37.7 118.3C38.2 116.0 38.0 112.4 38.3 110.2C38.6 108.0 39.7 105.6 39.9 103.2C40.0 100.8 38.7 95.6 39.3 93.4C39.9 91.1 42.8 89.2 44.1 87.6C45.4 85.9 47.2 83.5 48.4 81.8C49.6 80.0 51.6 77.1 52.6 75.4C53.7 73.7 54.9 71.2 55.8 69.6C56.7 68.0 58.0 65.9 59.0 64.4C60.0 62.9 61.8 60.7 62.7 59.2C63.6 57.7 64.7 55.7 65.4 53.9C66.1 52.2 66.7 48.8 67.5 47.0C68.3 45.2 70.0 42.5 71.2 41.2C72.4 39.9 74.9 38.9 76.0 37.7C77.1 36.5 78.1 34.5 79.2 32.5C80.3 30.5 82.8 25.6 84.0 23.8C85.1 22.0 85.9 20.8 87.2 19.7C88.5 18.6 91.3 17.0 93.0 16.2C94.8 15.5 97.8 15.0 99.4 14.5C101.0 14.0 103.2 13.3 104.2 12.8C105.2 12.2 105.7 11.3 106.3 10.4C106.9 9.6 107.5 7.8 108.4 7.0C109.3 6.1 111.3 4.6 112.7 4.6Z"/><ellipse cx="8.5" cy="105.0" rx="3.7" ry="3.5"/><ellipse cx="9.6" cy="100.3" rx="2.7" ry="1.7"/><ellipse cx="110.0" cy="157.8" rx="1.3" ry="1.5"/><ellipse cx="113.2" cy="193.1" rx="1.9" ry="2.3"/></g></svg></div><nav class="topnav" id="topnav"></nav></div>
+  <section class="sband"><div class="gut">
+    <div class="sh"><label class="slabel" for="q" id="qlabel"></label><p class="ask" id="ask"></p></div>
+    <form class="sform" id="sform" role="search"><div class="sbox"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#2c6a3a" stroke-width="2"/><path d="M13 13l5 5" stroke="#2c6a3a" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="button" class="clr" id="clr" hidden>×</button><div class="sugg" id="sugg" role="listbox" hidden></div></div><button class="go" id="gobtn"></button></form>
+    <p class="serr" id="serr" role="alert" hidden></p><div class="eg" id="eg"></div></div></section>
+  <div class="gut"><div class="rhead" id="rhead"><div class="rtabs" id="rtabs" role="tablist"></div><div class="pap" id="papbox"></div></div><div id="view"></div></div>
+</main>
+<footer><div class="gut" id="foot"></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="papdlg" aria-labelledby="pt"></dialog>
+<script>
+__DATA__
+const CAT = {'infectious diseases':['#00008b','#6495ed'],'neoplasms':['#008b8b','#afeeee'],'endocrine/metabolic':['#8b2323','#eeb4b4'],'hematopoietic':['#cd6600','#ffa500'],'mental disorders':['#8b008b','#ff83fa'],'neurological':['#104e8b','#00bfff'],'sense organs':['#698b69','#b4eeb4'],'circulatory system':['#cd0000','#ff8c69'],'respiratory':['#8b3e2f','#ffa07a'],'digestive':['#458b00','#76ee00'],'genitourinary':['#4d4d4d','#999999'],'pregnancy complications':['#27408b','#bcd2ee'],'dermatologic':['#8b1a1a','#f08080'],'musculoskeletal':['#556b2f','#a2cd5a'],'congenital anomalies':['#008b45','#00fa9a'],'symptoms':['#551a8b','#eeaeee'],'injuries & poisonings':['#666666','#bfbfbf']};
+const PHEC = __PHEC__;
+const R = R_RAW.map((a,i)=>({id:i,p:a[0],t:a[1],b:a[2],g:a[3],type:a[4],r2:a[5],z:a[6],pv:a[7],fdr:a[8],snp:a[9],cp:a[10],bonf:a[11],region:a[12],fz:a[13],pip:a[14],cs:a[15]}));
+const U = U_RAW.map((a,i)=>({id:i,p:a[0],t:a[1],b:a[2],g:a[3],type:a[4],r2:a[5],z:a[6],pv:a[7],fdr:a[8],pap:a[9]}));
+const SIG = p => R.filter(r=>r.p===p).length, TESTED = p => Object.values((PHD[p]&&PHD[p].test)||{}).reduce((a,b)=>a+b,0);
+PHK.sort((a,b)=>SIG(b)-SIG(a));
+const GS = GS_RAW.map(a=>({p:a[0],t:a[1],coll:a[2],name:a[3],n:a[4],size:a[5],beta:a[6],se:a[7],pv:a[8],fdr:a[9]}));
+const LEAD = LEAD_RAW.map(a=>({p:a[0],b:a[1],snp:a[2],chr:a[3],pos:a[4],gene:a[5],mi:a[6],ma:a[7],maf:a[8],or:a[9],pv:a[10]}));
+const MG = MG_RAW.map(a=>({p:a[0],b:a[1],g:a[2],pos:a[3],n:a[4],pv:a[5],bonf:a[6]}));
+const THR = 0.05/49, MSIG = p => (MT[p]||[]).filter(x=>+x[3]<=THR).length;
+const DOI = 'https://doi.org/10.1093/bib/bbae549';
+const LANGS = [['en','English','en'],['zh','中文','zh-Hant-TW'],['ja','日本語','ja'],['ko','한국어','ko']];
+__NAMES__
+const GTEX = [...TISK].sort();
+const ADDR_EN = '<p>Institute of Epidemiology and Preventive Medicine, College of Public Health, National Taiwan University | Tel: (02)3366-8030 | Fax: (02)2351-1955</p><p>Email: ntuepm@ntu.edu.tw | Address: Room 501, 5F, No. 17, Xuzhou Road, Zhongzheng District, Taipei City 100, Taiwan</p>';
+const T = {
+en:{title:'Transcriptome-Wide Association Results in the Taiwanese Population',dek:'A platform for searching transcriptome-wide association study (TWAS) results in the Taiwanese population, based on Taiwan Precision Medicine Initiative (TPMI) data at Taichung Veterans General Hospital.',map:'Map of Taiwan',home:'Go to the main page',
+ top:{workflow:'Workflow',methods:'Methods',phecodes:'Phecode list'},tab:{magma:'MAGMA',associations:'TWAS','gene-sets':'GSEA','lead-snps':'GWAS',population:'Supplementary'},
+ magma:{gene:'Gene association',tissue:'Tissue enrichment',nsnp:'SNPs',bonf:'Bonferroni P',sig:'Significant (P ≤ 0.05/49)',ns:'Not significant',thr:'Bonferroni threshold',nog:'No gene reached Bonferroni significance for this phenotype.',noteG:'MAGMA gene-based tests of protein-coding genes using GWAS results. Genes with Bonferroni-adjusted P < 0.05 are listed.',noteT:'MAGMA gene-property analysis of 49 GTEx v8 tissues, ordered by P. P values are one-sided and unadjusted; the dashed line marks P = 0.05/49.'},pl:{prev:'Previous',next:'Next',find:'Search by phecode or disease name (in English)',all:'All categories',n:'{n} phecodes',name:'Disease',res:'Results',view:'View results',none:'No phecodes match.'},qlabel:'What are you looking for?',qph:'Gene symbol or Ensembl ID, phenotype, or phecode',search:'Search',clear:'Clear search',eg:'Try:',need:'Enter a search term first.',
+ kinds:{phenotype:'Phenotypes',gene:'Genes'},all:'All',
+ cols:{g:'Gene',p:'Phenotype',t:'Tissue',b:'Cytoband',fdr:'FDR',cp:'Cond. P',coll:'Collection',set:'Gene set',n:'Genes / set size',pos:'Position (GRCh38)',near:'Nearest gene',al:'Minor / major allele'},
+ on:'ON',off:'OFF',gfil:'Filter genes',gfilS:'Filter',rec:' (Recommended)',papInfo:'More info',papT:'About PredictAP',papA:'<p><b>Predict Asian-Population (PredictAP)</b> addresses whether the gene expression prediction models used in TWAS generalize across populations.</p><p>PredictAP simulates predicted expression for East Asian and non-Finnish European reference populations from their allele frequencies (gnomAD v2.1.1) and the GTEx v8 model weights, and compares the two distributions with a Kolmogorov–Smirnov test. Gene models whose distributions differ significantly (P &lt; 5×10<sup>−8</sup>) are flagged. This study used the precomputed PredictAP classifications.</p>',papOn:'Only gene models that are not flagged are analysed, and FDR is calculated among them within each phenotype–tissue combination. These are the main results of this study. Conditional analysis, fine-mapping, and GSEA were performed only on these genes, so their results are shown only with this setting.',papOff:'All gene models are shown. FDR is calculated across all gene models, so it can differ from the value with PredictAP on. The PredictAP column marks each model as Passed (no significant difference) or Flagged (significant difference).',ok:'Passed',no:'Flagged',show:'Show gene profile',close:'Close',profile:'Gene profile',
+ lab:{type:'Gene type',gid:'Ensembl ID',dir:'Direction',r2:'Model R²',also:'Also significant in',cond:'Conditional analysis',snp:'Local lead SNP (±1 Mb)',cp:'Conditional P',bonf:'Bonferroni-adjusted P',fm:'Fine-mapping',region:'Region (GRCh38)',fz:'FOCUS Z',cs:'90% credible set',gs:'Enriched gene sets in this tissue'},
+ up:'Higher predicted expression, higher odds of disease',down:'Higher predicted expression, lower odds of disease',yes:'Yes',nope:'No',only:'None',pcg:'Protein coding',
+ na:'Conditional analysis, fine-mapping, and gene-set results require PredictAP to be on.',turn:'Turn PredictAP on',nomatch:'No matching results for “{q}”.',none:'No significant results match this search.',other:'Other result types for this search:',
+ fOn:'Z > 0: higher predicted expression is associated with higher odds of disease. FDR: Benjamini–Hochberg within each phenotype–tissue combination. Cond. P: Bonferroni-adjusted P value after conditioning on the local lead SNP. PIP: FOCUS posterior inclusion probability; bold indicates the 90% credible set.',
+ fOff:'FDR is calculated across all gene models, so it can differ from the value with PredictAP on. Passed: predicted expression does not differ significantly between East Asian and non-Finnish European reference populations. Flagged: it differs significantly.',
+ fSet:'β: enrichment estimate; P: one-sided test for positive enrichment. FDR: Benjamini–Hochberg within each phenotype–tissue combination and collection.',
+ fSnp:'Odds ratios are per additional copy of the minor allele.',
+ pop:{"tp": "Total gene–tissue pairs", "ch": "Characteristic", "total": "Total", "cases": "Cases", "ctrl": "Controls", "n": "Participants, n", "f": "Women, n (%)", "m": "Men, n (%)", "age": "Age, mean ± SD (years)", "info": "Phenotype", "code": "Phecode", "cat": "Category", "elig": "Eligible controls before matching", "match": "Matching", "ma": "1:10 on age", "ms": "1:10 on age and sex", "lead": "Genome-wide significant lead SNPs", "h2": "SNP heritability, h² (SE)", "sig": "Significant genes", "tested": "Genes tested", "people": "Participants", "snps": "SNPs used", "sel": "SNP selection", "s0": "Variants after imputation", "s1": "Non-SNP variants removed", "s2": "Multiallelic SNPs removed", "s3": "Strand-ambiguous SNPs removed", "s4": "Imputed SNPs with R² < 0.8 removed", "s5": "SNPs after quality control", "s6": "SNPs with MAF ≤ 0.01 removed", "s7": "SNPs used in GWAS", "s8": "SNPs used in LDSC", "gw": "GWAS and heritability", "lam": "λ<sub>GC</sub> (GWAS)", "mdl": "SNPs in prediction\nmodels", "usd": "SNPs used,\nn\u00a0(%)", "gp": "Gene–SNP pairs in\nmodels", "gpu": "Gene–SNP pairs used,\nn\u00a0(%)", "noteP": "P: two-sided Welch’s t test of age between cases and controls.", "noteS": "SNPs used: unique model SNPs matched to the quality-controlled genotypes in PrediXcan. {pap} SNP counts are not summed across tissues because the same SNP can be used in more than one tissue.", "valOn": "All values in this table are for the genes analysed with PredictAP on.", "valOff": "All values in this table are for all gene models, without PredictAP filtering."},
+ w:{l:['Data preparation','GWAS','TWAS','Downstream analysis'],tpmi:['TPMI at TCVGH','Imputed genotypes + EHRs'],qc:['Quality control','Sample & variant QC'],pd:['Phenotype definition','ICD-9/10-CM to phecode v1.2'],cc:['Case–control cohorts','1:10 age (and sex) matching'],gwas:['Logistic regression','Retain MAF > 0.01'],cl:['LD clumping','Lead SNPs'],magma:['MAGMA','Tissue prioritization'],ldsc:['LDSC','SNP heritability'],px:['PrediXcan','Individual-level imputation'],el:['Gene eligibility','PredictAP filter'],lr:['Logistic regression','Using standardized GReX'],phi:['φ calibration','Calibrated Z scores'],sig:['Significant TWAS genes','BH-FDR < 0.05'],cj:['Conditional / joint analysis',''],fm:['Fine-mapping','FOCUS'],sct:['Conditional TWAS','Adjust for GWAS SNP'],gcg:['Conditional GWAS','Adjust for TWAS GReX'],gsea:['TWAS gene-set enrichment analysis','GO Molecular Function (MF) and Reactome'],top5:'Top 5',elig:'All eligible genes'},
+ methods:'<section><h2>Data source</h2><p>Genotypes linked to electronic health records (EHRs) of Taiwan Precision Medicine Initiative (TPMI) participants at Taichung Veterans General Hospital. Phenotypes are defined with phecode v1.2, and cases need the phecode on at least two diagnosis dates. Each case is matched to 10 controls on age, and also on sex for phenotypes that include both sexes.</p></section><section><h2>GWAS</h2><ul><li><b>MAGMA (v1.10):</b> Gene-based and tissue enrichment analyses using GENCODE v26 protein-coding genes, 49 GTEx v8 tissues, and 1000 Genomes East Asian LD (n=506).</li><li><b>LDSC (v1.0.1):</b> SNP heritability using HapMap3 SNPs and 1000 Genomes East Asian LD scores.</li></ul></section><section><h2>TWAS</h2><ul><li><b>Expression weights:</b> GTEx v8 elastic-net models across 49 tissues (PredictDB).</li><li><b>Gene eligibility:</b> Precomputed PredictAP classifications.</li><li><b>Variance calibration:</b> Gene-specific φ calibration using precomputed φ slopes and LDSC h².</li></ul></section><section><h2>Downstream analysis</h2><ul><li><b>Fine-mapping:</b> FOCUS v0.803 (MA-FOCUS) using GTEx v8 elastic-net weights and in-sample LD (n=10000).</li><li><b>Gene-set databases:</b> Human GO Molecular Function and Reactome from MSigDB (2026.1.Hs; msigdbr v26.1.1).</li><li><b>Gene-set enrichment:</b> TWAS-GSEA v1.2 with lme4qtl v0.2.2 (R v4.0.2).</li></ul></section>',
+ addr:ADDR_EN,note:'Research prototype. Not for clinical use.',
+ cite:'Citation:',sigt:'Significant / tested (PredictAP on)',contact:'Contact us',ask:'Can’t find the disease you’re interested in? Use {b} to tell us which results you would like to see.',req:'Submit request',mail:'Your email',eMail:'Enter a valid email address.',subj:'Subject',body:'Message',phn:'Phecode v1.2 or disease name (in English)',phh:'For example: 250.2 or Type 2 diabetes',tiss:'Tissues of interest (optional)',tnone:'Not specified',choose:'Choose tissues',chosen:'{n} selected',find:'Filter tissues',send:'Submit',copy:'Copy text',copied:'Copied',copyFail:'Copy failed. Select the text above instead.',eReq:'Fill in this field.',eEn:'Use English only.',eCode:'Enter a valid phecode format, such as 250 or 250.2.',unk:'This is not in the phecode v1.2 list here. Check the spelling; you can still submit it.',notSent:'Your entries are complete, but sending is not enabled in this prototype. Nothing was sent.'},
+zh:{title:'台灣族群全轉錄組關聯分析（TWAS）結果',dek:'查詢台灣族群全轉錄組關聯分析（TWAS）結果的平台，使用臺中榮民總醫院台灣精準醫療計畫（TPMI）資料。',map:'台灣地圖',home:'回到主頁面',
+ top:{workflow:'分析流程',methods:'方法',phecodes:'Phecode 列表'},tab:{magma:'MAGMA',associations:'TWAS','gene-sets':'GSEA','lead-snps':'GWAS',population:'補充資料'},
+ magma:{gene:'基因關聯',tissue:'組織富集',nsnp:'SNP 數',bonf:'Bonferroni 校正 P',sig:'顯著（P ≤ 0.05/49）',ns:'不顯著',thr:'Bonferroni 閾值',nog:'此疾病沒有達到 Bonferroni 顯著的基因。',noteG:'以 GWAS 結果對蛋白質編碼基因進行的 MAGMA 基因層次檢定，列出 Bonferroni 校正 P < 0.05 的基因。',noteT:'49 個 GTEx v8 組織的 MAGMA gene-property 分析，依 P 值排序。P 值為單尾且未校正；虛線為 P = 0.05/49。'},pl:{prev:'上一頁',next:'下一頁',find:'以 phecode 或疾病英文名稱搜尋',all:'所有分類',n:'共 {n} 個 phecode',name:'疾病',res:'結果',view:'查看結果',none:'沒有符合的 phecode。'},qlabel:'您想查詢什麼？',qph:'基因名稱或 Ensembl ID、疾病或 phecode',search:'搜尋',clear:'清除搜尋',eg:'範例：',need:'請先輸入查詢內容。',
+ kinds:{phenotype:'疾病',gene:'基因'},all:'全部',
+ cols:{g:'基因',p:'疾病',t:'組織',b:'染色體區段',fdr:'FDR',cp:'條件化 P',coll:'資料庫',set:'基因集',n:'分析基因數 / 基因集大小',pos:'位置（GRCh38）',near:'鄰近基因',al:'次要 / 主要對偶基因'},
+ on:'開',off:'關',gfil:'篩選基因',gfilS:'篩選',rec:'（建議）',papInfo:'更多資訊',papT:'關於 PredictAP',papA:'<p><b>Predict Asian-Population（PredictAP）</b>用於評估 TWAS 所用的基因表現預測模型能否推廣到不同族群。</p><p>PredictAP 依 gnomAD v2.1.1 的對偶基因頻率與 GTEx v8 模型權重，模擬東亞與非芬蘭裔歐洲參考族群的預測表現量，並以 Kolmogorov–Smirnov 檢定比較兩者的分布；分布有顯著差異（P &lt; 5×10<sup>−8</sup>）的基因模型會被標為有差異。本研究使用 PredictAP 預先計算的分類。</p>',papOn:'只分析沒有顯著差異的基因模型，FDR 於各疾病–組織組合內以這些基因計算。這是本研究的主要結果。條件分析、精細定位與 GSEA 也只針對這些基因進行，因此只在此設定下顯示。',papOff:'顯示所有基因模型。FDR 以所有基因模型計算，因此可能與開啟 PredictAP 時不同。PredictAP 欄位標示每個模型為「通過」（無顯著差異）或「有差異」（有顯著差異）。',ok:'通過',no:'有差異',show:'顯示基因資訊',close:'關閉',profile:'基因資訊',
+ lab:{type:'基因類型',gid:'Ensembl ID',dir:'關聯方向',r2:'預測模型 R²',also:'其他顯著組織',cond:'條件分析',snp:'局部主要 SNP（±1 Mb）',cp:'條件化 P',bonf:'Bonferroni 校正 P',fm:'精細定位',region:'區域（GRCh38）',fz:'FOCUS Z',cs:'90% 可信集',gs:'此組織的富集基因集'},
+ up:'預測表現量越高，患病勝算越高',down:'預測表現量越高，患病勝算越低',yes:'是',nope:'否',only:'無',pcg:'蛋白質編碼',
+ na:'條件分析、精細定位與基因集結果須開啟 PredictAP 才能查看。',turn:'開啟 PredictAP',nomatch:'沒有符合「{q}」的結果。',none:'沒有符合此查詢的顯著結果。',other:'此查詢的其他結果：',
+ fOn:'Z > 0：預測表現量越高，患病勝算越高。FDR：於各疾病–組織組合內以 Benjamini–Hochberg 法校正。條件化 P：調整局部主要 SNP 後、經 Bonferroni 校正的 P 值。PIP：FOCUS 後驗納入機率，粗體表示位於 90% 可信集。',
+ fOff:'FDR 以所有基因模型計算，因此可能與開啟 PredictAP 時不同。通過：東亞與非芬蘭裔歐洲參考族群的預測表現無顯著差異。有差異：兩族群的預測表現有顯著差異。',
+ fSet:'β：富集估計值；P：正向富集的單尾檢定。FDR：於各疾病–組織組合及資料庫內以 Benjamini–Hochberg 法校正。',
+ fSnp:'勝算比以每增加一個次要對偶基因計算。',
+ pop:{"tp": "基因–組織配對總計", "ch": "特徵", "total": "總計", "cases": "病例", "ctrl": "對照", "n": "參與者人數", "f": "女性，人數（%）", "m": "男性，人數（%）", "age": "年齡，平均 ± 標準差（歲）", "info": "疾病", "code": "Phecode", "cat": "分類", "elig": "配對前合格對照數", "match": "配對方式", "ma": "1:10，依年齡", "ms": "1:10，依年齡與性別", "lead": "達全基因體顯著的主要 SNP 數", "h2": "SNP 遺傳力 h²（SE）", "sig": "顯著基因數", "tested": "檢測基因數", "people": "參與者", "snps": "使用的 SNP", "sel": "SNP 篩選", "s0": "插補後變異數", "s1": "移除非 SNP 變異", "s2": "移除多對偶基因 SNP", "s3": "移除股鏈不明確的 SNP", "s4": "移除 R² < 0.8 的插補 SNP", "s5": "品質控制後 SNP 數", "s6": "移除 MAF ≤ 0.01 的 SNP", "s7": "GWAS 使用的 SNP 數", "s8": "LDSC 使用的 SNP 數", "gw": "GWAS 與遺傳力", "lam": "λ<sub>GC</sub>（GWAS）", "mdl": "預測模型\nSNP 數", "usd": "使用的\nSNP 數（%）", "gp": "模型的基因–SNP\n配對數", "gpu": "使用的基因–SNP\n配對數（%）", "noteP": "P：比較病例與對照年齡的雙尾 Welch t 檢定。", "noteS": "使用的 SNP：PrediXcan 中，與品質控制後基因型相符的不重複模型 SNP。{pap}同一 SNP 可用於多個組織，因此 SNP 數不跨組織加總。", "valOn": "本表數值為開啟 PredictAP 時分析的基因。", "valOff": "本表數值為所有基因模型，未經 PredictAP 篩選。"},
+ w:{l:['資料準備','GWAS','TWAS','下游分析'],tpmi:['臺中榮總 TPMI','插補基因型 + 電子病歷'],qc:['品質控制','樣本與變異 QC'],pd:['疾病定義','ICD-9/10-CM 對應 phecode v1.2'],cc:['病例–對照世代','1:10 年齡（與性別）配對'],gwas:['邏輯斯迴歸','保留 MAF > 0.01'],cl:['LD clumping','主要 SNP'],magma:['MAGMA','組織優先排序'],ldsc:['LDSC','SNP 遺傳力'],px:['PrediXcan','個體層級插補'],el:['基因合格性','PredictAP 篩選'],lr:['邏輯斯迴歸','使用標準化 GReX'],phi:['φ 校正','校正後 Z 值'],sig:['顯著 TWAS 基因','BH-FDR < 0.05'],cj:['條件 / 聯合分析',''],fm:['精細定位','FOCUS'],sct:['條件化 TWAS','調整 GWAS SNP'],gcg:['條件化 GWAS','調整 TWAS GReX'],gsea:['TWAS 基因集富集分析','GO 分子功能（MF）與 Reactome'],top5:'前 5',elig:'所有合格基因'},
+ methods:'<section><h2>資料來源</h2><p>臺中榮民總醫院台灣精準醫療計畫（TPMI）參與者的基因型資料，並連結電子病歷。疾病以 phecode v1.2 定義，病例須在至少兩個診斷日期出現該 phecode。每位病例依年齡配對 10 位對照；兩性皆納入的疾病另配對性別。</p></section><section><h2>GWAS</h2><ul><li><b>MAGMA（v1.10）：</b>基因層次與組織富集分析，採 GENCODE v26 蛋白質編碼基因、49 個 GTEx v8 組織與千人基因組東亞族群 LD（n=506）。</li><li><b>LDSC（v1.0.1）：</b>以 HapMap3 SNP 與千人基因組東亞族群 LD 分數估計 SNP 遺傳力。</li></ul></section><section><h2>TWAS</h2><ul><li><b>表現預測權重：</b>49 個 GTEx v8 組織 elastic-net 模型（PredictDB）。</li><li><b>基因合格性：</b>PredictAP 預計算分類。</li><li><b>變異數校正：</b>以預計算 φ 斜率與 LDSC h² 進行基因特異性 φ 校正。</li></ul></section><section><h2>下游分析</h2><ul><li><b>精細定位：</b>FOCUS v0.803（MA-FOCUS），採 GTEx v8 elastic-net 權重與樣本內 LD（in-sample LD, n=10000）。</li><li><b>基因集資料庫：</b>MSigDB（2026.1.Hs；msigdbr v26.1.1）人類 GO 分子功能與 Reactome。</li><li><b>基因集富集分析：</b>TWAS-GSEA v1.2 與 lme4qtl v0.2.2（R v4.0.2）。</li></ul></section>',
+ addr:'<p>臺大公共衛生學院 流行病學與預防醫學研究所 | 電話：(02)3366-8030 | 傳真電話：(02)2351-1955</p><p>電子郵件：ntuepm@ntu.edu.tw | 地址：100 臺北市中正區徐州路17號5樓501室</p>',note:'研究用途原型，不可作為臨床用途。',
+ cite:'引用文獻：',sigt:'顯著 / 檢測（PredictAP 開啟）',contact:'聯絡我們',ask:'找不到您想看的疾病嗎？請按 {b}，告訴我們您想看的結果。',req:'提交申請',mail:'您的電子郵件',eMail:'請輸入有效的電子郵件地址。',subj:'主旨',body:'內文',phn:'Phecode v1.2 或疾病名稱（限英文）',phh:'例如：250.2 或 Type 2 diabetes',tiss:'想看的組織（選填）',tnone:'未指定',choose:'選擇組織',chosen:'已選 {n} 個',find:'篩選組織',send:'送出',copy:'複製內容',copied:'已複製',copyFail:'複製失敗，請直接選取上方文字。',eReq:'請填寫此欄位。',eEn:'請使用英文輸入。',eCode:'請輸入有效的 phecode 格式，例如 250 或 250.2。',unk:'此內容不在本站的 phecode v1.2 清單中。請確認拼字，仍可送出。',notSent:'欄位已填寫完整，但此原型尚未啟用寄送功能，內容並未送出。'},
+ja:{title:'台湾人集団におけるトランスクリプトームワイド関連解析（TWAS）の結果',dek:'台中栄民総医院における台湾精準医療計画（TPMI）データに基づく、台湾人集団のトランスクリプトームワイド関連解析（TWAS）の結果を検索できるプラットフォームです。',map:'台湾の地図',home:'メインページに戻る',
+ top:{workflow:'ワークフロー',methods:'方法',phecodes:'Phecode一覧'},tab:{magma:'MAGMA',associations:'TWAS','gene-sets':'GSEA','lead-snps':'GWAS',population:'補足資料'},
+ magma:{gene:'遺伝子関連',tissue:'組織濃縮',nsnp:'SNP数',bonf:'Bonferroni補正P',sig:'有意（P ≤ 0.05/49）',ns:'有意でない',thr:'Bonferroni閾値',nog:'この疾患ではBonferroni補正後に有意な遺伝子はありません。',noteG:'GWASの結果を用いたタンパク質コード遺伝子のMAGMA遺伝子ベース検定。Bonferroni補正P < 0.05の遺伝子を示します。',noteT:'GTEx v8の49組織のMAGMA gene-property解析（P値順）。P値は片側で未補正です。破線はP = 0.05/49を示します。'},pl:{prev:'前へ',next:'次へ',find:'phecodeまたは疾患名（英語）で検索',all:'すべての分類',n:'{n}件のphecode',name:'疾患',res:'結果',view:'結果を見る',none:'一致するphecodeはありません。'},qlabel:'何を検索しますか？',qph:'遺伝子名またはEnsembl ID、疾患、phecode',search:'検索',clear:'検索をクリア',eg:'例：',need:'検索語を入力してください。',
+ kinds:{phenotype:'疾患',gene:'遺伝子'},all:'すべて',
+ cols:{g:'遺伝子',p:'疾患',t:'組織',b:'染色体\u200bバンド',fdr:'FDR',cp:'条件付きP',coll:'コレクション',set:'遺伝子セット',n:'解析遺伝子数 / セットサイズ',pos:'位置（GRCh38）',near:'近傍遺伝子',al:'マイナー / メジャーアレル'},
+ on:'オン',off:'オフ',gfil:'遺伝子で絞り込み',gfilS:'絞り込み',rec:'（推奨）',papInfo:'詳細',papT:'PredictAPについて',papA:'<p><b>Predict Asian-Population（PredictAP）</b>は、TWASで用いる遺伝子発現予測モデルが集団を越えて適用できるかを評価します。</p><p>PredictAPは、gnomAD v2.1.1のアレル頻度とGTEx v8のモデル重みから、東アジア系と非フィン系ヨーロッパ系の参照集団の予測発現量をシミュレーションし、Kolmogorov–Smirnov検定で両者の分布を比較します。分布に有意差（P &lt; 5×10<sup>−8</sup>）がある遺伝子モデルは「差あり」とされます。本研究ではPredictAPの事前計算済みの分類を使用しました。</p>',papOn:'有意差のない遺伝子モデルのみを解析し、FDRは疾患–組織の組み合わせごとにこれらの遺伝子で算出します。本研究の主要な結果です。条件付き解析、ファインマッピング、GSEAもこれらの遺伝子のみで行ったため、この設定でのみ表示されます。',papOff:'すべての遺伝子モデルを表示します。FDRはすべての遺伝子モデルで算出するため、PredictAPがオンのときの値と異なる場合があります。PredictAP列には、各モデルが「通過」（有意差なし）か「差あり」（有意差あり）かを示します。',ok:'通過',no:'差あり',show:'遺伝子プロファイルを表示',close:'閉じる',profile:'遺伝子プロファイル',
+ lab:{type:'遺伝子タイプ',gid:'Ensembl ID',dir:'関連の方向',r2:'予測モデルのR²',also:'他の有意な組織',cond:'条件付き解析',snp:'局所リードSNP（±1 Mb）',cp:'条件付きP',bonf:'Bonferroni補正P',fm:'ファインマッピング',region:'領域（GRCh38）',fz:'FOCUS Z',cs:'90%信用セット',gs:'この組織で濃縮された遺伝子セット'},
+ up:'予測発現量が高いほど疾患のオッズが高い',down:'予測発現量が高いほど疾患のオッズが低い',yes:'はい',nope:'いいえ',only:'なし',pcg:'タンパク質コード',
+ na:'条件付き解析、ファインマッピング、遺伝子セットの結果は、PredictAPをオンにすると表示されます。',turn:'PredictAPをオンにする',nomatch:'「{q}」に一致する結果はありません。',none:'この検索に一致する有意な結果はありません。',other:'この検索のその他の結果：',
+ fOn:'Z > 0：予測発現量が高いほど疾患のオッズが高いことを示します。FDR：疾患–組織の組み合わせごとのBenjamini–Hochberg法。条件付きP：局所リードSNPで条件付けした後のBonferroni補正P値。PIP：FOCUSの事後包含確率。太字は90%信用セットを示します。',
+ fOff:'FDRはすべての遺伝子モデルで算出するため、PredictAPがオンのときの値と異なる場合があります。通過：東アジア系と非フィン系ヨーロッパ系の参照集団間で予測発現量に有意差なし。差あり：有意差あり。',
+ fSet:'β：濃縮の推定値。P：正の濃縮に対する片側検定。FDR：疾患–組織の組み合わせとコレクションごとのBenjamini–Hochberg法。',
+ fSnp:'オッズ比はマイナーアレル1コピー増加あたりの値です。',
+ pop:{"tp": "遺伝子–組織ペア合計", "ch": "特性", "total": "合計", "cases": "症例", "ctrl": "対照", "n": "参加者数", "f": "女性、人数（%）", "m": "男性、人数（%）", "age": "年齢、平均 ± SD（歳）", "info": "疾患", "code": "Phecode", "cat": "分類", "elig": "マッチング前の適格な対照数", "match": "マッチング", "ma": "1:10、年齢", "ms": "1:10、年齢と性別", "lead": "ゲノムワイド有意なリードSNP数", "h2": "SNP遺伝率 h²（SE）", "sig": "有意な\u200b遺伝子数", "tested": "検定した\u200b遺伝子数", "people": "参加者", "snps": "使用したSNP", "sel": "SNPの選択", "s0": "インピュテーション後のバリアント数", "s1": "SNP以外のバリアントを除外", "s2": "多アレルSNPを除外", "s3": "鎖が曖昧なSNPを除外", "s4": "R² < 0.8のインピュートSNPを除外", "s5": "品質管理後のSNP数", "s6": "MAF ≤ 0.01のSNPを除外", "s7": "GWASで使用したSNP数", "s8": "LDSCで使用したSNP数", "gw": "GWASと遺伝率", "lam": "λ<sub>GC</sub>（GWAS）", "mdl": "予測モデルの\nSNP数", "usd": "使用した\nSNP数（%）", "gp": "モデルの\u200b遺伝子–SNP\nペア数", "gpu": "使用した\u200b遺伝子–SNP\nペア数（%）", "noteP": "P：症例と対照の年齢を比較した両側Welchのt検定。", "noteS": "使用したSNP：PrediXcanで品質管理後の遺伝子型と一致した、重複のないモデルSNP。{pap}同じSNPが複数の組織で使われるため、SNP数は組織間で合計していません。", "valOn": "この表の値はPredictAPオンで解析した遺伝子のものです。", "valOff": "この表の値はPredictAPで絞り込まない、すべての遺伝子モデルのものです。"},
+ w:{l:['データ準備','GWAS','TWAS','下流解析'],tpmi:['台中栄民総医院 TPMI','インピュート遺伝子型 + 電子カルテ'],qc:['品質管理','サンプルとバリアントのQC'],pd:['疾患の定義','ICD-9/10-CMからphecode v1.2'],cc:['症例–対照コホート','1:10 年齢（と性別）マッチング'],gwas:['ロジスティック回帰','MAF > 0.01を保持'],cl:['LD clumping','リードSNP'],magma:['MAGMA','組織の優先順位付け'],ldsc:['LDSC','SNP遺伝率'],px:['PrediXcan','個人レベルのインピュテーション'],el:['遺伝子の適格性','PredictAPフィルター'],lr:['ロジスティック回帰','標準化GReXを使用'],phi:['φ補正','補正後のZスコア'],sig:['有意なTWAS遺伝子','BH-FDR < 0.05'],cj:['条件付き / 同時解析',''],fm:['ファインマッピング','FOCUS'],sct:['条件付きTWAS','GWAS SNPで調整'],gcg:['条件付きGWAS','TWAS GReXで調整'],gsea:['TWAS遺伝子セット濃縮解析','GO分子機能（MF）・Reactome'],top5:'上位5',elig:'すべての適格遺伝子'},
+ methods:'<section><h2>データソース</h2><p>台中栄民総医院における台湾精準医療計画（TPMI）参加者の遺伝子型データを電子カルテと連結しています。疾患はphecode v1.2で定義し、症例には少なくとも2つの診断日に該当phecodeがあることを求めました。症例1人につき対照10人を年齢でマッチングし、男女を含む疾患では性別も一致させました。</p></section><section><h2>GWAS</h2><ul><li><b>MAGMA（v1.10）：</b>GENCODE v26タンパク質コード遺伝子、49のGTEx v8組織、1000 Genomes東アジア集団LD（n=506）を用いた遺伝子ベースおよび組織濃縮解析。</li><li><b>LDSC（v1.0.1）：</b>HapMap3 SNPと1000 Genomes東アジア集団LDスコアを用いたSNP遺伝率推定。</li></ul></section><section><h2>TWAS</h2><ul><li><b>発現予測重み：</b>49のGTEx v8組織のelastic-netモデル（PredictDB）。</li><li><b>遺伝子の適格性：</b>PredictAPの事前計算済み分類。</li><li><b>分散補正：</b>事前計算済みφ傾きとLDSC h²を用いた遺伝子特異的φ補正。</li></ul></section><section><h2>下流解析</h2><ul><li><b>ファインマッピング：</b>GTEx v8 elastic-net重みとサンプル内LD（in-sample LD, n=10000）を用いたFOCUS v0.803（MA-FOCUS）。</li><li><b>遺伝子セットデータベース：</b>MSigDB（2026.1.Hs；msigdbr v26.1.1）のヒトGO分子機能およびReactome。</li><li><b>遺伝子セット濃縮解析：</b>TWAS-GSEA v1.2およびlme4qtl v0.2.2（R v4.0.2）。</li></ul></section>',
+ addr:ADDR_EN,note:'研究用プロトタイプです。臨床目的には使用しないでください。',
+ cite:'引用文献：',sigt:'有意 / 検定（PredictAPオン）',contact:'お問い合わせ',ask:'お探しの疾患が見つからない場合は、{b} からご覧になりたい結果をお知らせください。',req:'リクエストを送信',mail:'メールアドレス',eMail:'有効なメールアドレスを入力してください。',subj:'件名',body:'本文',phn:'Phecode v1.2または疾患名（英語のみ）',phh:'例：250.2 または Type 2 diabetes',tiss:'関心のある組織（任意）',tnone:'指定なし',choose:'組織を選択',chosen:'{n}件を選択',find:'組織を絞り込む',send:'送信',copy:'内容をコピー',copied:'コピーしました',copyFail:'コピーできませんでした。上のテキストを選択してください。',eReq:'この項目を入力してください。',eEn:'英語で入力してください。',eCode:'250や250.2のような有効なphecode形式で入力してください。',unk:'このサイトのphecode v1.2一覧にありません。綴りを確認してください。このまま送信もできます。',notSent:'入力は完了していますが、このプロトタイプでは送信機能が有効になっていません。内容は送信されていません。'},
+ko:{title:'대만인 집단의 전사체 전장 연관 분석(TWAS) 결과',dek:'Taichung Veterans General Hospital의 대만 정밀의료 이니셔티브(TPMI) 데이터를 바탕으로 한 대만인 집단의 전사체 전장 연관 분석(TWAS) 결과를 검색하는 플랫폼입니다.',map:'대만 지도',home:'메인 페이지로 이동',
+ top:{workflow:'분석 절차',methods:'방법',phecodes:'Phecode 목록'},tab:{magma:'MAGMA',associations:'TWAS','gene-sets':'GSEA','lead-snps':'GWAS',population:'보충 자료'},
+ magma:{gene:'유전자 연관',tissue:'조직 농축',nsnp:'SNP 수',bonf:'Bonferroni 보정 P',sig:'유의 (P ≤ 0.05/49)',ns:'유의하지 않음',thr:'Bonferroni 임계값',nog:'이 질환에서는 Bonferroni 보정 후 유의한 유전자가 없습니다.',noteG:'GWAS 결과를 이용한 단백질 코딩 유전자의 MAGMA 유전자 기반 검정. Bonferroni 보정 P < 0.05인 유전자를 표시합니다.',noteT:'49개 GTEx v8 조직의 MAGMA gene-property 분석(P 값 순). P 값은 단측이며 보정하지 않았습니다. 점선은 P = 0.05/49입니다.'},pl:{prev:'이전',next:'다음',find:'phecode 또는 질환명(영어)으로 검색',all:'모든 분류',n:'phecode {n}개',name:'질환',res:'결과',view:'결과 보기',none:'일치하는 phecode가 없습니다.'},qlabel:'무엇을 찾으시나요?',qph:'유전자 기호 또는 Ensembl ID, 질환 또는 phecode',search:'검색',clear:'검색 지우기',eg:'예:',need:'검색어를 먼저 입력하세요.',
+ kinds:{phenotype:'질환',gene:'유전자'},all:'전체',
+ cols:{g:'유전자',p:'질환',t:'조직',b:'염색체 밴드',fdr:'FDR',cp:'조건부 P',coll:'컬렉션',set:'유전자 세트',n:'분석 유전자 수 / 세트 크기',pos:'위치 (GRCh38)',near:'인접 유전자',al:'소수 / 다수 대립유전자'},
+ on:'켬',off:'끔',gfil:'유전자 필터',gfilS:'필터',rec:' (권장)',papInfo:'자세히',papT:'PredictAP 안내',papA:'<p><b>Predict Asian-Population(PredictAP)</b>는 TWAS에 사용한 유전자 발현 예측 모델을 여러 집단에 일반화할 수 있는지 평가합니다.</p><p>PredictAP는 gnomAD v2.1.1의 대립유전자 빈도와 GTEx v8 모델 가중치로 동아시아계와 비핀란드계 유럽계 참조 집단의 예측 발현량을 모의 생성하고, Kolmogorov–Smirnov 검정으로 두 분포를 비교합니다. 분포에 유의한 차이(P &lt; 5×10<sup>−8</sup>)가 있는 유전자 모델은 “차이 있음”으로 표시됩니다. 이 연구에서는 PredictAP가 미리 계산한 분류를 사용했습니다.</p>',papOn:'유의한 차이가 없는 유전자 모델만 분석하며, FDR은 질환–조직 조합별로 이 유전자들에서 계산합니다. 이 연구의 주요 결과입니다. 조건부 분석, 미세 매핑, GSEA도 이 유전자들로만 수행했으므로 이 설정에서만 표시됩니다.',papOff:'모든 유전자 모델을 표시합니다. FDR은 모든 유전자 모델로 계산하므로 PredictAP를 켰을 때와 다를 수 있습니다. PredictAP 열에는 각 모델이 “통과”(유의한 차이 없음)인지 “차이 있음”(유의한 차이 있음)인지 표시됩니다.',ok:'통과',no:'차이 있음',show:'유전자 프로필 표시',close:'닫기',profile:'유전자 프로필',
+ lab:{type:'유전자 유형',gid:'Ensembl ID',dir:'연관 방향',r2:'예측 모델 R²',also:'다른 유의한 조직',cond:'조건부 분석',snp:'국소 선도 SNP (±1 Mb)',cp:'조건부 P',bonf:'Bonferroni 보정 P',fm:'미세 매핑',region:'영역 (GRCh38)',fz:'FOCUS Z',cs:'90% 신뢰 집합',gs:'이 조직의 농축 유전자 세트'},
+ up:'예측 발현량이 높을수록 질환 오즈가 높음',down:'예측 발현량이 높을수록 질환 오즈가 낮음',yes:'예',nope:'아니요',only:'없음',pcg:'단백질 코딩',
+ na:'조건부 분석, 미세 매핑, 유전자 세트 결과는 PredictAP를 켜야 볼 수 있습니다.',turn:'PredictAP 켜기',nomatch:'“{q}”와(과) 일치하는 결과가 없습니다.',none:'이 검색과 일치하는 유의한 결과가 없습니다.',other:'이 검색의 다른 결과:',
+ fOn:'Z > 0: 예측 발현량이 높을수록 질환 오즈가 높습니다. FDR: 질환–조직 조합별 Benjamini–Hochberg. 조건부 P: 국소 선도 SNP로 조건화한 후의 Bonferroni 보정 P 값. PIP: FOCUS 사후 포함 확률이며 굵은 글씨는 90% 신뢰 집합입니다.',
+ fOff:'FDR은 모든 유전자 모델로 계산하므로 PredictAP를 켰을 때와 다를 수 있습니다. 통과: 동아시아계와 비핀란드계 유럽계 참조 집단 간 예측 발현에 유의한 차이 없음. 차이 있음: 유의한 차이 있음.',
+ fSet:'β: 농축 추정값; P: 양의 농축에 대한 단측 검정. FDR: 질환–조직 조합과 컬렉션별 Benjamini–Hochberg.',
+ fSnp:'오즈비는 소수 대립유전자 1개 증가당 값입니다.',
+ pop:{"tp": "유전자–조직 쌍 합계", "ch": "특성", "total": "합계", "cases": "환자군", "ctrl": "대조군", "n": "참여자 수", "f": "여성, 명 (%)", "m": "남성, 명 (%)", "age": "연령, 평균 ± SD (세)", "info": "질환", "code": "Phecode", "cat": "분류", "elig": "매칭 전 적격 대조군 수", "match": "매칭", "ma": "1:10, 연령", "ms": "1:10, 연령과 성별", "lead": "전장 유전체 유의 선도 SNP 수", "h2": "SNP 유전율 h² (SE)", "sig": "유의한 유전자 수", "tested": "검정한 유전자 수", "people": "참여자", "snps": "사용한 SNP", "sel": "SNP 선택", "s0": "대치 후 변이 수", "s1": "SNP가 아닌 변이 제거", "s2": "다중 대립유전자 SNP 제거", "s3": "가닥이 모호한 SNP 제거", "s4": "R² < 0.8인 대치 SNP 제거", "s5": "품질 관리 후 SNP 수", "s6": "MAF ≤ 0.01인 SNP 제거", "s7": "GWAS에 사용한 SNP 수", "s8": "LDSC에 사용한 SNP 수", "gw": "GWAS와 유전율", "lam": "λ<sub>GC</sub> (GWAS)", "mdl": "예측 모델\nSNP 수", "usd": "사용한\nSNP 수 (%)", "gp": "모델의 유전자–SNP\n쌍 수", "gpu": "사용한 유전자–SNP\n쌍 수 (%)", "noteP": "P: 환자군과 대조군의 연령을 비교한 양측 Welch t 검정.", "noteS": "사용한 SNP: PrediXcan에서 품질 관리 후 유전형과 일치한 중복 없는 모델 SNP. {pap} 같은 SNP가 여러 조직에서 사용될 수 있어 SNP 수는 조직 간에 합산하지 않았습니다.", "valOn": "이 표의 값은 PredictAP를 켜고 분석한 유전자 기준입니다.", "valOff": "이 표의 값은 PredictAP 필터 없이 모든 유전자 모델 기준입니다."},
+ w:{l:['데이터 준비','GWAS','TWAS','후속 분석'],tpmi:['TCVGH TPMI','대치된 유전형 + 전자의무기록'],qc:['품질 관리','샘플 및 변이 QC'],pd:['질환 정의','ICD-9/10-CM → phecode v1.2'],cc:['환자–대조군 코호트','1:10 연령(및 성별) 매칭'],gwas:['로지스틱 회귀','MAF > 0.01 유지'],cl:['LD clumping','선도 SNP'],magma:['MAGMA','조직 우선순위 선정'],ldsc:['LDSC','SNP 유전율'],px:['PrediXcan','개인 수준 대치'],el:['유전자 적격성','PredictAP 필터'],lr:['로지스틱 회귀','표준화 GReX 사용'],phi:['φ 보정','보정된 Z 점수'],sig:['유의한 TWAS 유전자','BH-FDR < 0.05'],cj:['조건부 / 결합 분석',''],fm:['미세 매핑','FOCUS'],sct:['조건부 TWAS','GWAS SNP 보정'],gcg:['조건부 GWAS','TWAS GReX 보정'],gsea:['TWAS 유전자 세트 농축 분석','GO 분자 기능(MF) 및 Reactome'],top5:'상위 5',elig:'모든 적격 유전자'},
+ methods:'<section><h2>데이터 출처</h2><p>Taichung Veterans General Hospital의 대만 정밀의료 이니셔티브(TPMI) 참여자 유전형 데이터를 전자의무기록과 연결했습니다. 질환은 phecode v1.2로 정의하며, 환자는 두 진단일 이상에 해당 phecode가 있어야 합니다. 환자 1명당 대조군 10명을 연령으로 매칭하고, 남녀가 모두 포함된 질환은 성별도 매칭했습니다.</p></section><section><h2>GWAS</h2><ul><li><b>MAGMA (v1.10):</b> GENCODE v26 단백질 코딩 유전자, 49개 GTEx v8 조직, 1000 Genomes 동아시아 집단 LD(n=506)를 이용한 유전자 기반 및 조직 농축 분석.</li><li><b>LDSC (v1.0.1):</b> HapMap3 SNP와 1000 Genomes 동아시아 집단 LD 점수를 이용한 SNP 유전율 추정.</li></ul></section><section><h2>TWAS</h2><ul><li><b>발현 예측 가중치:</b> 49개 GTEx v8 조직 elastic-net 모델(PredictDB).</li><li><b>유전자 적격성:</b> PredictAP 사전 계산 분류.</li><li><b>분산 보정:</b> 사전 계산된 φ 기울기와 LDSC h²를 이용한 유전자 특이적 φ 보정.</li></ul></section><section><h2>후속 분석</h2><ul><li><b>미세 매핑:</b> GTEx v8 elastic-net 가중치와 표본 내 LD(in-sample LD, n=10000)를 이용한 FOCUS v0.803(MA-FOCUS).</li><li><b>유전자 세트 데이터베이스:</b> MSigDB(2026.1.Hs; msigdbr v26.1.1) 인간 GO 분자 기능 및 Reactome.</li><li><b>유전자 세트 농축 분석:</b> TWAS-GSEA v1.2 및 lme4qtl v0.2.2(R v4.0.2).</li></ul></section>',
+ addr:ADDR_EN,note:'연구용 프로토타입입니다. 임상 목적으로 사용하지 마세요.',
+ cite:'인용 문헌:',sigt:'유의 / 검정 (PredictAP 켬)',contact:'문의하기',ask:'찾으시는 질환이 없나요? {b} 버튼을 눌러 보고 싶은 결과를 알려 주세요.',req:'요청 제출',mail:'이메일 주소',eMail:'올바른 이메일 주소를 입력하세요.',subj:'제목',body:'내용',phn:'Phecode v1.2 또는 질환명 (영어만)',phh:'예: 250.2 또는 Type 2 diabetes',tiss:'관심 조직 (선택 사항)',tnone:'지정 안 함',choose:'조직 선택',chosen:'{n}개 선택',find:'조직 검색',send:'제출',copy:'내용 복사',copied:'복사됨',copyFail:'복사하지 못했습니다. 위의 텍스트를 선택하세요.',eReq:'이 항목을 입력하세요.',eEn:'영어로 입력하세요.',eCode:'250 또는 250.2처럼 올바른 phecode 형식으로 입력하세요.',unk:'이 사이트의 phecode v1.2 목록에 없습니다. 철자를 확인하세요. 그대로 제출할 수도 있습니다.',notSent:'입력은 완료되었지만 이 프로토타입에서는 전송 기능이 켜져 있지 않습니다. 내용은 전송되지 않았습니다.'}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L = () => T[S.lang];
+const phn = k => PHN[S.lang][k], tis = t => TISL[S.lang][TISK.indexOf(t)] || t;
+const allP = p => LANGS.map(([k])=>PHN[k][p]).join(' ')+' '+PHD[p].code+' '+PHD[p].cat;
+const fz = z => (z<0?'−':'+')+Math.abs(z).toFixed(2);
+const P = s => {const m=String(s).match(/^([\d.]+)E([-+]\d+)$/i);if(!m)return esc(s);return +m[2]>=-2?(+s).toPrecision(2):`${m[1]}×10<sup>−${-m[2]}</sup>`};
+const N = n => n.toLocaleString('en-US');
+const has = (h,q) => {h=h.toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w))};
+const pill = p => {const c=CAT[PHD[p].cat];return `<span class="ph" style="--pd:${c[0]};--pl:${c[1]}" title="${esc(PHD[p].cat)}">${phn(p)}</span>`};
+const TABS = ['lead-snps','magma','associations','gene-sets','population'];
+const COLL = ['Reactome','GO:MF'];
+const ALS = 5;
+const geneQ = () => !!S.pick&&S.pick[0]==='gene';
+const tabsNow = () => geneQ()?['associations']:TABS;
+let saved=null; try{saved=localStorage.getItem('twas-lang')}catch(_){}
+const S = {lang:LANGS.some(l=>l[0]===saved)?saved:'en',page:'workflow',tab:'associations',q:'',pick:null,f:{t:'ALL',c:'ALL',g:''},pap:true,prof:true,sel:null,sub:'people',msub:'gene',mph:null,pg:1,ap:[null,1]};
+const DS = () => S.pap?R:U;
+function mA(r){const k=S.pick;if(k)return k[0]==='phenotype'?r.p===k[1]:r.g===k[1];return has([r.g,r.b,allP(r.p)].join(' '),S.q)}
+function mG(g){const k=S.pick;if(k)return k[0]==='phenotype'&&g.p===k[1];return has(allP(g.p),S.q)}
+function mM(m){const k=S.pick;if(k)return k[0]==='phenotype'&&m.p===k[1];return has([m.g,m.b,'chr'+chrOf(m.b),allP(m.p)].join(' '),S.q)}
+const chrOf = b => parseInt(b,10);
+function mS(l){const k=S.pick;if(k)return k[0]==='phenotype'&&l.p===k[1];return has([l.gene,l.b,'chr'+l.chr,allP(l.p)].join(' '),S.q)}
+const qA = () => DS().filter(mA), qG = () => S.pap?GS.filter(mG):[], qS = () => LEAD.filter(mS), qM = () => MG.filter(mM);
+function qP(){if(geneQ())return PHK.filter(p=>[...R,...U].some(r=>r.p===p&&r.g===S.pick[1]));const s=new Set([...R.filter(mA),...U.filter(mA),...GS.filter(mG),...LEAD.filter(mS),...MG.filter(mM)].map(x=>x.p));
+  PHK.forEach(p=>{if(S.pick?S.pick[0]==='phenotype'&&S.pick[1]===p:has(allP(p),S.q))s.add(p)});return PHK.filter(p=>s.has(p))}
+const counts = () => ({magma:null,associations:qA().length,'gene-sets':geneQ()?0:qG().length,'lead-snps':geneQ()?0:qS().length,population:qP().length});
+const gHit = g => {const q=(S.f.g||'').trim().toUpperCase();return !q||g.toUpperCase().includes(q)};
+const filt = rows => rows.filter(r=>(S.f.t==='ALL'||r.t===S.f.t)&&(S.f.c==='ALL'||!r.coll||r.coll===S.f.c)&&(!r.g||gHit(r.g)));
+const uniq = a => [...new Set(a)];
+const IDX = [...PHK.map(p=>['phenotype',p,allP(p)]),...uniq([...R,...U].map(r=>r.g)).sort().map(g=>['gene',g,g])];
+const lab = (k,v) => k==='phenotype'?phn(v):v;
+const ensId = q => (String(q).trim().toUpperCase().match(/^ENSG\d{11}(?:\.\d+)?$/)||[''])[0].split('.')[0];
+const byId = id => id?Object.keys(GID).find(g=>GID[g]===id):undefined;
+function pickOf(q){const c=PHK.find(x=>PHD[x].code===q);if(c)return ['phenotype',c];
+  const g=byId(ensId(q))||Object.keys(GID).find(x=>x.toUpperCase()===q.toUpperCase());return g?['gene',g]:null}
+function anyMatch(q){const a=S.q,b=S.pick;S.q=q;S.pick=pickOf(q);const r=qP().length>0;S.q=a;S.pick=b;return r}
+const noMatch = q => esc(L().nomatch).replace('{q}',esc(q));
+let opts=[],oi=-1;
+function suggest(){
+  const q=$('q').value.trim(),id=ensId(q);opts=[];
+  for(const k of ['phenotype','gene']){if(k==='phenotype'&&id)continue;if(k==='gene'&&!q)continue;const a=IDX.filter(x=>x[0]===k&&(id?GID[x[1]]===id:has(x[2],q)));if(k==='gene')a.sort((x,y)=>y[2].toLowerCase().startsWith(q.toLowerCase())-x[2].toLowerCase().startsWith(q.toLowerCase()));opts.push(...a.slice(0,k==='phenotype'?8:5))}
+  oi=-1;let h='',last='';
+  opts.forEach((o,i)=>{if(o[0]!==last){last=o[0];h+=`<div class="gh" role="presentation"><span>${L().kinds[last]}</span>${last==='phenotype'?`<span>${L().sigt}</span>`:''}</div>`}h+=`<div class="opt" role="option" id="o${i}" data-o="${i}" aria-selected="false">${o[0]==='phenotype'?pill(o[1])+`<small>${SIG(o[1])} / ${N(TESTED(o[1]))}</small>`:`<span>${esc(o[1])}</span>${GID[o[1]]?`<small>${GID[o[1]]}</small>`:''}`}</div>`});
+  if(!opts.length&&q&&!anyMatch(q))h=`<div class="nom" role="status">${noMatch(q)}</div>`;
+  $('sugg').innerHTML=h;openS(!!h);
+}
+function openS(b){$('sugg').hidden=!b;$('q').setAttribute('aria-expanded',b);if(!b){oi=-1;$('q').removeAttribute('aria-activedescendant')}}
+function mark(){document.querySelectorAll('.opt').forEach((e,i)=>{e.setAttribute('aria-selected',i===oi);if(i===oi){e.scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant',e.id)}})}
+function run(q,pick){
+  q=q.trim();$('serr').hidden=true;openS(false);
+  if(!q){$('serr').textContent=L().need;$('serr').hidden=false;return}
+  if(!pick)pick=pickOf(q);
+  S.q=q;S.pick=pick||null;S.f={t:'ALL',c:'ALL',g:''};S.sel=null;S.tab='associations';S.pg=1;S.msub='gene';S.mph=null;S.page='results';$('q').value=q;$('clr').hidden=false;hash();draw();
+}
+function home(){S.q='';S.pick=null;$('q').value='';$('clr').hidden=true;$('serr').hidden=true;openS(false);S.page='workflow';hash();draw()}
+function clearQ(){home();$('q').focus()}
+const phPill = () => S.pick&&S.pick[0]==='phenotype'?`<span class="phh">${pill(S.pick[1])}</span>`:'';
+const papCtl = () => `<b id="papl">Predict Asian-Population (PredictAP)</b><span class="seg" role="group" aria-labelledby="papl"><button data-pap="1" id="pap1" aria-pressed="${S.pap}">${L().on}</button><button data-pap="0" id="pap0" aria-pressed="${!S.pap}">${L().off}</button></span><button type="button" class="info" id="pap-info" data-papinfo aria-haspopup="dialog"><span class="ic" aria-hidden="true">i</span>${L().papInfo}</button>`;
+function topBar(extra,noLabel){const l=noLabel?'':phPill(),r=extra||'';return l||r?`<div class="bar">${l?`<div>${l}</div>`:''}${r?`<div class="rt">${r}</div>`:''}</div>`:''}
+function tisSel(rows){const vals=uniq(rows.map(r=>r.t));if(S.f.t!=='ALL'&&!vals.includes(S.f.t))S.f.t='ALL';vals.sort((a,b)=>TISK.indexOf(a)-TISK.indexOf(b));return `<select id="f-t" data-f="t" aria-label="${L().cols.t}"><option value="ALL">${L().all}</option>${vals.map(v=>`<option value="${esc(v)}" ${S.f.t===v?'selected':''}>${esc(tis(v))}</option>`).join('')}</select>`}
+function rowsBy(rows,n,fn){if(!rows.length)return `<tr><td colspan="${n}">${L().none}</td></tr>`;if(S.pick&&S.pick[0]==='phenotype')return rows.map(fn).join('');return PHK.filter(p=>rows.some(r=>r.p===p)).map(p=>`<tr class="grp"><th colspan="${n}" scope="rowgroup">${pill(p)}</th></tr>`+rows.filter(r=>r.p===p).map(fn).join('')).join('')}
+const byPh = rows => [...rows].sort((x,y)=>PHK.indexOf(x.p)-PHK.indexOf(y.p));
+function page(rows){const a=byPh(rows),last=Math.max(1,Math.ceil(a.length/PER));S.pg=Math.min(Math.max(1,S.pg),last);return a.slice((S.pg-1)*PER,S.pg*PER)}
+const rpager = n => n>PER?`<nav class="pgr" aria-label="${L().tab[S.tab]}">${pager(n,S.pg,'rp')}</nav>`:'';
+function none(){const c=counts(),o=tabsNow().filter(t=>t!==S.tab&&c[t]);return `<div class="empty">${L().none}${o.length?`<p style="margin:8px 0 0">${L().other} ${o.map(t=>`<button class="btn" data-tab="${t}">${L().tab[t]} (${c[t]})</button>`).join(' ')}</p>`:''}</div>`}
+const alsOf = r => DS().filter(x=>x.g===r.g&&x.p===r.p&&x.id!==r.id).sort((x,y)=>x.fdr-y.fdr);
+function profile(r){
+  const l=L().lab,c=L().cols,o=alsOf(r),alast=Math.max(1,Math.ceil(o.length/ALS)),ap=Math.min(S.ap[0]===r.id?S.ap[1]:1,alast);
+  let h=`<div class="hd"><span>${L().profile}</span><button class="x" id="prof-x" data-prof="0" aria-label="${L().close}">×</button></div><h2 class="gname">${r.g}</h2>${pill(r.p)}
+   <dl class="dl"><dt>${c.t}</dt><dd>${tis(r.t)}</dd><dt>${c.b}</dt><dd>${r.b}</dd><dt>${l.type}</dt><dd>${r.type==='Protein coding'?L().pcg:r.type}</dd><dt>${l.gid}</dt><dd class="gid">${GID[r.g]||'–'}</dd><dt>Z</dt><dd><span class="zc ${r.z>0?'zu':'zd'}">${fz(r.z)}</span></dd><dt>${l.dir}</dt><dd>${r.z>0?L().up:L().down}</dd><dt>P / FDR</dt><dd>${P(r.pv)} / ${P(r.fdr)}</dd><dt>${l.r2}</dt><dd>${r.r2.toFixed(3)}</dd>${o.length?'':`<dt>${l.also}</dt><dd>${L().only}</dd>`}</dl>${o.length?`<h3 id="alsh">${l.also} (${o.length})</h3><table class="als" aria-labelledby="alsh"><thead><tr><th>${c.t}</th><th class="n">Z</th><th class="n">${c.fdr}</th></tr></thead><tbody>${o.slice((ap-1)*ALS,ap*ALS).map(x=>`<tr data-go="${x.id}" tabindex="0"><td>${tis(x.t)}</td><td class="n"><span class="zc ${x.z>0?'zu':'zd'}">${fz(x.z)}</span></td><td class="n">${P(x.fdr)}</td></tr>`).join('')}</tbody></table>${o.length>ALS?`<nav class="pgr apg" aria-label="${l.also}">${pager(o.length,ap,'ap',ALS)}</nav>`:''}`:''}`;
+  if(!S.pap)return h+`<p class="foot">${L().na}</p>`;
+  const gs=GS.filter(g=>g.p===r.p&&g.t===r.t);
+  return h+`<h3>${l.cond}</h3><dl class="dl"><dt>${l.snp}</dt><dd>${r.snp}</dd><dt>${l.cp}</dt><dd>${P(r.cp)}</dd><dt>${l.bonf}</dt><dd>${P(r.bonf)}</dd></dl><h3>${l.fm}</h3><dl class="dl"><dt>${l.region}</dt><dd>${r.region}</dd><dt>${l.fz}</dt><dd>${fz(r.fz)}</dd><dt>PIP</dt><dd>${esc(r.pip)}</dd><dt>${l.cs}</dt><dd>${r.cs?L().yes:L().nope}</dd></dl>${gs.length?`<h3>${l.gs}</h3>${COLL.filter(k=>gs.some(g=>g.coll===k)).map(k=>{const a=gs.filter(g=>g.coll===k);return `<details class="gsd"><summary>${k} (${a.length})</summary><ul>${a.map(g=>`<li>${g.name}</li>`).join('')}</ul></details>`}).join('')}`:''}`;
+}
+function vA(){
+  const all=qA(),c=L().cols,showG=!geneQ()&&uniq(all.map(r=>r.g)).length>1;if(!showG)S.f.g='';
+  if(!all.length)return topBar()+none();
+  const st=tisSel(all),every=filt(all),rows=page(every);
+  if(!rows.some(r=>r.id===S.sel))S.sel=rows.length?rows[0].id:null;
+  const tb=S.prof?'':`<button class="btn" id="proft" data-prof="1">${L().show}</button>`;
+  return topBar(tb,S.prof&&S.sel!=null)+`<div class="grid ${S.prof?'':'noprof'}"><div><div class="tw"><table class="t"><thead><tr><th>${c.g}${showG?`<input type="search" id="f-g" class="gfil" size="1" autocomplete="off" spellcheck="false" placeholder="${L().gfilS}" aria-label="${L().gfil}" value="${esc(S.f.g)}">`:''}</th><th class="tcol">${c.t}${st}</th><th>${c.b}</th><th class="n">Z</th><th class="n">P</th><th class="n">${c.fdr}</th>${S.pap?`<th class="n">${c.cp}</th><th class="n">PIP</th>`:'<th>PredictAP</th>'}</tr></thead><tbody>${rowsBy(rows,S.pap?8:7,x=>`<tr data-sel="${x.id}" tabindex="0" class="${x.id===S.sel?'on':''}"><td><i>${x.g}</i></td><td class="wrap"><span class="tn">${tis(x.t)}</span></td><td>${x.b}</td><td class="n">${fz(x.z)}</td><td class="n">${P(x.pv)}</td><td class="n">${P(x.fdr)}</td>${S.pap?`<td class="n">${P(x.bonf)}</td><td class="n ${x.cs?'cs':''}">${esc(x.pip)}</td>`:`<td><span class="flag ${x.pap?'ok':'no'}">${x.pap?L().ok:L().no}</span></td>`}</tr>`)}</tbody></table></div>${rpager(every.length)}<p class="foot">${esc(S.pap?L().fOn:L().fOff)}</p></div>${S.prof&&S.sel!=null?`<aside class="side" id="side">${profile(DS()[S.sel])}</aside>`:''}</div>`;
+}
+function vG(){
+  if(!S.pap)return topBar()+`<div class="empty">${L().na}<p style="margin:8px 0 0"><button class="btn" data-pap="1">${L().turn}</button></p></div>`;
+  const all=qG(),c=L().cols;if(!all.length)return topBar()+none();
+  const st=tisSel(all),sc=`<select id="f-c" data-f="c" aria-label="${c.coll}"><option value="ALL">${L().all}</option>${COLL.map(k=>`<option value="${k}" ${S.f.c===k?'selected':''}>${k} (${all.filter(g=>g.coll===k).length})</option>`).join('')}</select>`,every=filt(all);
+  return topBar()+`<div class="tw"><table class="t"><thead><tr><th>${c.coll}${sc}</th><th>${c.set}</th><th class="tcol">${c.t}${st}</th><th class="n">${c.n}</th><th class="n">β</th><th class="n">SE</th><th class="n">P</th><th class="n">${c.fdr}</th></tr></thead><tbody>${rowsBy(page(every),8,g=>`<tr><td>${g.coll}</td><td class="wrap">${g.name}</td><td class="wrap"><span class="tn">${tis(g.t)}</span></td><td class="n">${g.n} / ${g.size}</td><td class="n">${g.beta.toFixed(3)}</td><td class="n">${g.se.toFixed(3)}</td><td class="n">${P(g.pv)}</td><td class="n">${P(g.fdr)}</td></tr>`)}</tbody></table></div>${rpager(every.length)}<p class="foot">${esc(L().fSet)}</p>`;
+}
+function vM(){
+  const l=L().magma,rows=qM(),ps=qP();
+  const ph=ps.includes(S.mph)?S.mph:ps[0],nt=ps.length===1?` (${MSIG(ps[0])})`:'';
+  const b=(k,t)=>`<button id="ms-${k}" data-ms="${k}" aria-pressed="${S.msub===k}">${t}</button>`;
+  const one=S.msub==='tissue'?ps.length===1:!!(S.pick&&S.pick[0]==='phenotype');
+  const head=`<div class="sub"><span class="seg" role="group" aria-label="MAGMA">${b('gene',`${l.gene} (${rows.length})`)}${b('tissue',l.tissue+nt)}</span>${one?`<div class="rt"><span class="phh">${pill(ps[0])}</span></div>`:''}</div>`;
+  if(S.msub==='tissue')return head+(ps.length>1?`<div class="pbar"><label for="m-ph">${L().cols.p}</label><select id="m-ph">${ps.map(p=>`<option value="${p}" ${p===ph?'selected':''}>${phn(p)}</option>`).join('')}</select></div>`:'')+tissueChart(ph);
+  if(!rows.length)return head+`<div class="empty">${S.pick&&S.pick[0]==='phenotype'?l.nog:L().none}</div><p class="foot">${esc(l.noteG)}</p>`;
+  const c=L().cols;
+  return head+`<div class="tw"><table class="t"><thead><tr><th>${c.g}</th><th>${c.b}</th><th>${c.pos}</th><th class="n">${l.nsnp}</th><th class="n">P</th><th class="n">${l.bonf}</th></tr></thead><tbody>${rowsBy(page(rows),6,m=>`<tr><td><i>${m.g}</i></td><td>${m.b}</td><td>${m.pos}</td><td class="n">${N(m.n)}</td><td class="n">${P(m.pv)}</td><td class="n">${P(m.bonf)}</td></tr>`)}</tbody></table></div>${rpager(rows.length)}<p class="foot">${esc(l.noteG)}</p>`;
+}
+function tissueChart(p){
+  const l=L().magma,d=MT[p]||[];if(!d.length)return `<div class="empty">${L().none}</div>`;
+  const v=x=>-Math.log10(+x[3]),max=Math.ceil(Math.max(v(d[0]),-Math.log10(THR))+.15),pc=x=>(x/max*100).toFixed(3);
+  const ticks=Array.from({length:max+1},(_,i)=>i);
+  return `<figure class="tc"><div class="tlg"><span><i class="sw s"></i>${l.sig}</span><span><i class="sw"></i>${l.ns}</span><span><i class="th"></i>${l.thr}</span></div>
+  <div class="tg" role="table" aria-label="${esc(l.tissue)}: ${esc(phn(p))}"><div class="tr hd" role="row"><span role="columnheader">${L().cols.t}</span><span class="ax" role="columnheader"><em>−log<sub>10</sub> P</em></span><span class="n" role="columnheader">P</span></div>
+  ${d.map((x,i)=>`<div class="tr" role="row" data-bar="${p}|${i}" tabindex="-1"><span class="tl" role="cell">${esc(tis(x[0]))}</span><span class="tk" role="cell"><i class="tbar${+x[3]<=THR?' s':''}" style="width:${pc(v(x))}%"></i></span><span class="n" role="cell">${P(x[3])}</span></div>`).join('')}
+  <div class="tr ft" aria-hidden="true"><span></span><span class="ax">${ticks.map(t=>`<b style="left:${pc(t)}%">${t}</b>`).join('')}</span><span></span></div>
+  <div class="ov" aria-hidden="true"><span></span><span class="gr">${ticks.map(t=>`<u style="left:${pc(t)}%"></u>`).join('')}<s style="left:${pc(-Math.log10(THR))}%"></s></span><span></span></div></div>
+  <div class="tip" id="tip" hidden></div></figure><p class="foot">${esc(l.noteT)}</p>`;
+}
+function vS(){
+  const all=qS(),c=L().cols;if(!all.length)return phPill()+none();
+  return phPill()+`<div class="tw"><table class="t"><thead><tr><th>SNP</th><th>${c.b}</th><th>${c.pos}</th><th>${c.near}</th><th>${c.al}</th><th class="n">MAF</th><th class="n">OR (95% CI)</th><th class="n">P</th></tr></thead><tbody>${rowsBy(page(all),8,l=>`<tr><td>${l.snp}</td><td>${l.b}</td><td>${l.chr}:${N(l.pos)}</td><td><i>${l.gene}</i></td><td>${l.mi} / ${l.ma}</td><td class="n">${l.maf.toFixed(3)}</td><td class="n">${l.or}</td><td class="n">${P(l.pv)}</td></tr>`)}</tbody></table></div>${rpager(all.length)}<p class="foot">${esc(L().fSnp)}</p>`;
+}
+function vP(){
+  const ps=qP(),l=L().pop;if(!ps.length)return none();
+  const trs=a=>a.map(([k,...v])=>`<tr><th scope="row">${k}</th>${v.map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('');
+  const b=k=>`<button id="sub-${k}" data-sub="${k}" aria-pressed="${S.sub===k}">${l[k]}</button>`;
+  const people=p=>{const d=PHD[p];return `<div class="ppl"><div class="tw"><table class="t"><thead><tr><th>${l.ch}</th><th class="n">${l.total}</th><th class="n">${l.cases}</th><th class="n">${l.ctrl}</th><th class="n">P</th></tr></thead><tbody>${trs([[l.n,...d.n.map(N),''],[l.f,...d.f,''],[l.m,...d.m,''],[l.age,...d.age,esc(d.p)]])}</tbody></table></div>
+   <div class="two"><div class="tw"><table class="t"><thead><tr><th colspan="2">${l.info}</th></tr></thead><tbody>${trs([[l.code,d.code],[l.cat,esc(d.cat)],[l.elig,N(d.elig)],[l.match,d.sex?l.ms:l.ma]])}</tbody></table></div></div></div>`};
+  const snps=p=>{const d=PHD[p]||{},neg=x=>'−'+N(x),off=!S.pap,src=off?SNPT_OFF[p]:SNPT[p];const ts=Object.keys(d.test||{}).filter(t=>src&&src[t]).map(t=>[t,src[t],off?src[t][6]:d.test[t],DS().filter(r=>r.p===p&&r.t===t).length]).sort((x,y)=>y[3]-x[3]),sum=i=>ts.reduce((a,x)=>a+x[i],0);
+   const t1=ts.length?`<div class="tw"><table class="t snpt"><thead><tr><th>${L().cols.t}</th><th class="n">${l.mdl}</th><th class="n">${l.usd}</th><th class="n">${l.gp}</th><th class="n">${l.gpu}</th><th class="n">${l.tested}</th><th class="n">${l.sig}</th></tr></thead><tbody>${ts.map(([t,v,n,k])=>`<tr><th scope="row">${tis(t)}</th><td class="n">${N(v[0])}</td><td class="n">${N(v[1])} (${v[2]})</td><td class="n">${N(v[3])}</td><td class="n">${N(v[4])} (${v[5]})</td><td class="n">${N(n)}</td><td class="n">${k}</td></tr>`).join('')}<tr><th scope="row"><b>${l.tp}</b></th><td></td><td></td><td></td><td></td><td class="n"><b>${N(sum(2))}</b></td><td class="n"><b>${sum(3)}</b></td></tr></tbody></table></div>`:'';
+   const t2=QC&&d.snps!=null?`<div class="tw"><table class="t"><thead><tr><th>${l.sel}</th><th class="n">n</th></tr></thead><tbody>${trs([[l.s0,N(QC.all)],[l.s1,neg(QC.non)],[l.s2,neg(QC.multi)],[l.s3,neg(QC.amb)],[l.s4,neg(QC.r2)],[`<b>${l.s5}</b>`,`<b>${N(QC.kept)}</b>`],[l.s6,neg(QC.kept-d.snps)],[`<b>${l.s7}</b>`,`<b>${N(d.snps)}</b>`]])}</tbody></table></div>`:'';
+   const gw=[];if(d.lead!=null)gw.push([l.lead,d.lead]);if(d.lam!=null)gw.push([l.lam,d.lam]);if(LDSC[p]!=null)gw.push([l.s8,N(LDSC[p])]);if(d.h2!=null)gw.push([l.h2,d.h2]);
+   const t3=gw.length?`<div class="tw"><table class="t"><thead><tr><th colspan="2">${l.gw}</th></tr></thead><tbody>${trs(gw)}</tbody></table></div>`:'';
+   return (t1+(t2||t3?`<div class="two">${t2}${t3}</div>`:''))||`<div class="empty">${L().none}</div>`;};
+  const f=S.sub==='snps'?snps:people,one=ps.length===1;
+  return `<div class="sub"><span class="seg" role="group" aria-label="${L().tab.population}">${b('people')}${b('snps')}</span>${one?`<div class="rt"><span class="phh">${pill(ps[0])}</span></div>`:''}</div>`+ps.map(p=>`<section class="pop">${one?'':`<h2>${pill(p)}</h2>`}${f(p)}</section>`).join('')+`<p class="foot">${S.sub==='snps'?l.noteS.replace('{pap}',S.pap?l.valOn:l.valOff):l.noteP}</p>`;
+}
+function workflow(){
+  const w=L().w,b=(k,x,y,wd)=>`<div class="wb" style="left:${x}px;top:${y}px;width:${wd}px"><b>${w[k][0]}</b>${w[k][1]?`<span>${esc(w[k][1])}</span>`:''}</div>`;
+  const hd=(i,x,wd)=>`<div class="wb h" style="left:${x}px;top:0;width:${wd}px">${w.l[i]}</div>`,a=d=>`<path d="${d}" marker-end="url(#ah)"/>`,ln=d=>`<path d="${d}"/>`,ha=x=>`<path class="ha" d="M${x-11} 13H${x+3}V9L${x+11} 16L${x+3} 23V19H${x-11}Z"/>`;
+  return `<div class="fig"><div class="wf" role="img" aria-label="${L().top.workflow}"><svg width="1180" height="366" viewBox="0 0 1180 366" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#3c5244;stroke:none"/></marker></defs>
+   ${ha(213)}${ha(460)}${ha(725)}
+   ${a('M95 104V137')}${a('M95 189V222')}${a('M95 274V308')}${a('M190 334H213V78H236')}
+   ${ln('M248 104V292')}${a('M248 148H264')}${a('M248 220H264')}${a('M248 292H264')}
+   ${a('M426 220H466V78H494')}${a('M426 292H466V334H494')}
+   ${a('M598 104V137')}${a('M598 189V222')}${a('M598 274V308')}${a('M702 334H725V78H748')}${a('M725 334H964V314')}
+   ${ln('M760 104V220')}${a('M760 148H776')}${a('M760 220H776')}${ln('M970 148H988V110')}${a('M988 110H1004')}${ln('M988 148V186')}${a('M988 186H1004')}
+   <text x="446" y="236" text-anchor="middle">${esc(w.top5)}</text><text x="446" y="308" text-anchor="middle">h²</text><text x="856" y="351" text-anchor="middle">${esc(w.elig)}</text></svg>
+   ${hd(0,0,190)}${hd(1,236,190)}${hd(2,494,208)}${hd(3,748,432)}
+   ${b('tpmi',0,52,190)}${b('qc',0,137,190)}${b('pd',0,222,190)}${b('cc',0,308,190)}${b('gwas',236,52,190)}${b('cl',264,122,162)}${b('magma',264,194,162)}${b('ldsc',264,266,162)}
+   ${b('px',494,52,208)}${b('el',494,137,208)}${b('lr',494,222,208)}${b('phi',494,308,208)}${b('sig',748,52,194)}${b('cj',776,122,194)}${b('fm',776,194,194)}${b('sct',1004,84,176)}${b('gcg',1004,160,176)}${b('gsea',748,262,432)}</div></div>`;
+}
+const PER=20,PL={q:'',cat:'ALL',pg:1},PNAMED=PHEC.filter(x=>x[1]);
+const catPill = k => {const c=CAT[k];return `<span class="ph" style="--pd:${c[0]};--pl:${c[1]}">${esc(k)}</span>`};
+function phRows(){
+  const l=L().pl,a=PNAMED.filter(x=>(PL.cat==='ALL'||x[2]===PL.cat)&&(!PL.q.trim()||has(x[0]+' '+x[1],PL.q)));
+  const on=Object.fromEntries(PHK.map(p=>[PHD[p].code,p]));
+  const last=Math.max(1,Math.ceil(a.length/PER));PL.pg=Math.min(Math.max(1,PL.pg),last);
+  return [a.length,a.slice((PL.pg-1)*PER,PL.pg*PER).map(x=>`<tr><td>${x[0]}</td><td class="wrap">${esc(x[1])}</td><td>${catPill(x[2])}</td><td>${on[x[0]]?`<button type="button" class="lk" data-pv="${on[x[0]]}">${l.view}</button>`:`<button type="button" class="lk rq" data-pr="${x[0]}">${L().req}</button>`}</td></tr>`).join('')||`<tr><td colspan="4">${l.none}</td></tr>`];
+}
+function vPhe(){
+  const l=L().pl,[n,h]=phRows();
+  return `<div class="pbar"><label class="sr" for="pl-q">${l.find}</label><input type="text" id="pl-q" autocomplete="off" placeholder="${l.find}" value="${esc(PL.q)}"><select id="pl-c" aria-label="${L().pop.cat}"><option value="ALL">${l.all}</option>${Object.keys(CAT).map(k=>`<option value="${esc(k)}" ${PL.cat===k?'selected':''}>${esc(k)}</option>`).join('')}</select><span id="pl-n" role="status">${phCount(n)}</span></div>
+  <div class="tw"><table class="t"><thead><tr><th>Phecode</th><th>${l.name}</th><th>${L().pop.cat}</th><th>${l.res}</th></tr></thead><tbody id="pl-b">${h}</tbody></table></div><nav class="pgr" id="pl-p" aria-label="${L().top.phecodes}">${pager(n,PL.pg,'pg')}</nav>`;
+}
+function pager(n,cur,key,per=PER){
+  const last=Math.ceil(n/per),l=L().pl;if(last<2)return '';
+  const near=[...new Set([1,cur-1,cur,cur+1,last])].filter(x=>x>=1&&x<=last).sort((a,b)=>a-b);
+  const nums=near.map((x,i)=>(i&&x-near[i-1]>1?'<span>…</span>':'')+`<button type="button" id="${key}-${x}" data-${key}="${x}" ${x===cur?'aria-current="page"':''}>${N(x)}</button>`).join('');
+  return `<button type="button" id="${key}-prev" data-${key}="${cur-1}" ${cur===1?'disabled':''} aria-label="${l.prev}" title="${l.prev}">‹</button>${nums}<button type="button" id="${key}-next" data-${key}="${cur+1}" ${cur===last?'disabled':''} aria-label="${l.next}" title="${l.next}">›</button>`;
+}
+const phCount = n => L().pl.n.replace('{n}',N(n))+(n>PER?` (${N((PL.pg-1)*PER+1)}–${N(Math.min(PL.pg*PER,n))})`:'');
+function phUpdate(){const [n,h]=phRows();$('pl-b').innerHTML=h;$('pl-n').textContent=phCount(n);$('pl-p').innerHTML=pager(n,PL.pg,'pg')}
+function view(){
+  if(S.page==='phecodes')return vPhe();
+  if(S.page==='methods')return `<div class="prose">${L().methods}</div>`;
+  if(S.page==='workflow'||!S.q)return workflow();
+  if(!qP().length)return `<div class="empty" role="status">${noMatch(S.q)}<p style="margin:6px 0 0">${askMsg()}</p></div>`;
+  return {magma:vM,associations:vA,'gene-sets':vG,'lead-snps':vS,population:vP}[tabsNow().includes(S.tab)?S.tab:'associations']();
+}
+function draw(){
+  const a=document.activeElement,id=a&&a.id&&($('view').contains(a)||$('rhead').contains(a)||$('topnav').contains(a))?a.id:null;
+  $('topnav').innerHTML=['workflow','methods','phecodes'].map(k=>`<button id="tn-${k}" data-page="${k}" ${S.page===k?'aria-current="page"':''}>${L().top[k]}</button>`).join('');
+  const c=S.q?counts():null;$('rhead').hidden=!S.q||!c.population;$('papbox').innerHTML=$('rhead').hidden?'':papCtl();
+  $('rtabs').innerHTML=tabsNow().map(t=>`<button id="rt-${t}" role="tab" data-tab="${t}" aria-selected="${S.page==='results'&&S.tab===t}">${L().tab[t]}${c&&c[t]!=null?`<span>${c[t]}</span>`:''}</button>`).join('');
+  $('view').innerHTML=view();
+  if(id&&$(id))$(id).focus({preventScroll:true});
+}
+const askMsg = () => esc(L().ask).replace('{b}',`<button type="button" class="lk" data-req>${L().req}</button>`);
+function chrome(){
+  const l=L();document.documentElement.lang=LANGS.find(x=>x[0]===S.lang)[2];
+  $('h1').textContent=l.title;$('dek').textContent=l.dek;$('twmap').setAttribute('aria-label',l.map);$('home').title=l.home;$('contact-btn').textContent=l.contact;$('req-btn').textContent=l.req;
+  $('lang-btn').textContent=LANGS.find(x=>x[0]===S.lang)[1]+' ▾';
+  $('lang-menu').innerHTML=LANGS.map(x=>`<li role="none"><button role="menuitemradio" lang="${x[2]}" data-lang="${x[0]}" aria-checked="${S.lang===x[0]}">${x[1]}</button></li>`).join('');
+  $('qlabel').textContent=l.qlabel;$('q').placeholder=l.qph;$('gobtn').textContent=l.search;$('clr').setAttribute('aria-label',l.clear);$('serr').hidden=true;
+  if(S.pick&&!/^\d/.test(S.q)&&!ensId(S.q))$('q').value=S.q=lab(S.pick[0],S.pick[1]);
+  $('eg').hidden=!EXAMPLES.length;$('eg').innerHTML=EXAMPLES.length?`<span>${l.eg}</span>`+EXAMPLES.map(([k,v])=>`<button data-eg="${esc(k)}|${esc(v)}">${esc(lab(k,v))}</button>`).join(''):'';
+  $('ask').innerHTML=askMsg();
+  $('foot').innerHTML=l.addr+`<p class="note">${l.note}</p>`;
+}
+function hash(){const h=S.page==='results'?S.tab:S.page;try{history.replaceState(null,'','#'+h)}catch(_){try{location.hash=h}catch(_){}}}
+const F={mode:'contact',mail:'',subj:'',body:'',ph:'',tis:[],tf:'',open:false,err:{},done:false};
+function phInfo(v){v=v.trim();if(!v)return null;const n=/^\d/.test(v)?PHEC.find(x=>x[0]===v||+x[0]===+v):PHEC.find(x=>x[1].toLowerCase()===v.toLowerCase());return n||null}
+function tisList(){const f=F.tf.toLowerCase();return GTEX.filter(t=>t.toLowerCase().includes(f)).map(t=>`<label><input type="checkbox" data-tis="${esc(t)}" ${F.tis.includes(t)?'checked':''}>${esc(t)}</label>`).join('')}
+function chips(){return F.tis.map(t=>`<button type="button" data-untis="${esc(t)}">${esc(t)} ×</button>`).join('')}
+function phSug(){const v=F.ph.trim();if(v.length<2||phInfo(v))return '';return PNAMED.filter(x=>x[0].startsWith(v)||has(x[1],v)).slice(0,8).map(x=>`<button type="button" data-phec="${esc(x[0])}"><span>${esc(x[1])}</span><small>${x[0]}</small></button>`).join('')}
+function phNote(){const i=phInfo(F.ph);if(i&&i[1]){const c=CAT[i[2]];return `<span class="ph" style="--pd:${c[0]};--pl:${c[1]}">${esc(i[1])} · ${i[0]} · ${esc(i[2])}</span>`}return esc(L().phh)}
+const er = k => F.err[k]?`<span class="err" role="alert">${F.err[k]}</span>`:'';
+function dlg(){
+  const l=L(),c=F.mode==='contact',ps=c?'':phSug();
+  $('dlg').innerHTML=`<div class="dh"><h2 class="dt" id="dt">${c?l.contact:l.req}</h2><button class="x" data-close aria-label="${l.close}">×</button></div>
+  <form class="df" id="cform" novalidate><div class="fld"><label for="c-mail">${l.mail}</label><input type="email" id="c-mail" autocomplete="email" inputmode="email" value="${esc(F.mail)}">${er('mail')}</div>${c?`<div class="fld"><label for="c-subj">${l.subj}</label><input type="text" id="c-subj" value="${esc(F.subj)}">${er('subj')}</div><div class="fld"><label for="c-body">${l.body}</label><textarea id="c-body">${esc(F.body)}</textarea>${er('body')}</div>`
+  :`<div class="fld"><label for="c-ph">${l.phn}</label><input type="text" id="c-ph" autocomplete="off" value="${esc(F.ph)}"><span class="hint" id="ph-note">${phNote()}</span><div class="psug" id="psug" ${ps?'':'hidden'}>${ps}</div>${er('ph')}</div><div class="fld"><span class="lb">${l.tiss}</span><details class="ms" id="ms" ${F.open?'open':''}><summary id="ms-s">${F.tis.length?l.chosen.replace('{n}',F.tis.length):l.choose}</summary><div class="in"><input type="text" id="c-tf" placeholder="${l.find}" aria-label="${l.find}" value="${esc(F.tf)}"><div class="ls" id="tl">${tisList()}</div></div></details><div class="chips" id="chips">${chips()}</div></div>`}
+  ${F.done?`<div class="msg" role="status">${l.notSent} <button type="button" class="btn sm" data-ccopy>${l.copy}</button></div>`:''}<button class="pbtn">${l.send}</button></form>`;
+}
+function check(){
+  const l=L();F.err={};
+  const m=F.mail.trim();if(!m)F.err.mail=l.eReq;else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))F.err.mail=l.eMail;
+  if(F.mode==='contact'){if(!F.subj.trim())F.err.subj=l.eReq;if(!F.body.trim())F.err.body=l.eReq}
+  else{const v=F.ph.trim();if(!v)F.err.ph=l.eReq;else if(/[^\x20-\x7e]/.test(v))F.err.ph=l.eEn;else if(/^\d/.test(v)&&!/^\d{1,4}(\.\d{1,2})?$/.test(v))F.err.ph=l.eCode;}
+  F.done=!Object.keys(F.err).length;dlg();
+  if(F.done&&F.mode==='request'&&!phInfo(F.ph))$('ph-note').textContent=l.unk;
+}
+const ctext = () => `${L().mail}: ${F.mail}\n`+(F.mode==='contact'?`${L().subj}: ${F.subj}\n${L().body}:\n${F.body}`:`${L().phn}: ${F.ph}\n${L().tiss}: ${F.tis.join('; ')||L().tnone}`);
+let comp=false;
+$('q').addEventListener('compositionstart',()=>comp=true);
+$('q').addEventListener('compositionend',()=>{comp=false;suggest()});
+$('q').addEventListener('input',()=>{$('clr').hidden=!$('q').value;$('serr').hidden=true;if(!comp)suggest()});
+$('q').addEventListener('click',()=>{if($('sugg').hidden)suggest()});
+$('q').addEventListener('keydown',e=>{if(comp||e.isComposing)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if($('sugg').hidden)suggest();if(opts.length){oi=(oi+(e.key==='ArrowDown'?1:-1)+opts.length+(oi<0&&e.key==='ArrowUp'?1:0))%opts.length;mark()}}
+  else if(e.key==='Escape')openS(false);
+  else if(e.key==='Enter'&&oi>=0){e.preventDefault();const o=opts[oi];run(lab(o[0],o[1]),[o[0],o[1]])}});
+$('sform').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();run(v,S.pick&&v===S.q?S.pick:null)});
+$('sugg').addEventListener('mousedown',e=>e.preventDefault());
+$('sugg').addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t){const o=opts[+t.dataset.o];run(lab(o[0],o[1]),[o[0],o[1]])}});
+$('clr').addEventListener('click',clearQ);
+$('home').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();home();scrollTo(0,0)});
+$('eg').addEventListener('click',e=>{const t=e.target.closest('[data-eg]');if(t){const [k,v]=t.dataset.eg.split('|');run(lab(k,v),k==='phecode'||k==='id'?null:[k,v])}});
+const menu = b => {$('lang-menu').hidden=!b;$('lang-btn').setAttribute('aria-expanded',b)};
+$('lang-btn').addEventListener('click',()=>menu($('lang-menu').hidden));
+$('lang-menu').addEventListener('click',e=>{const t=e.target.closest('[data-lang]');if(!t)return;S.lang=t.dataset.lang;try{localStorage.setItem('twas-lang',S.lang)}catch(_){}menu(false);chrome();draw();$('lang-btn').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))menu(false);if(!e.target.closest('.sbox'))openS(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lang-menu').hidden){menu(false);$('lang-btn').focus()}});
+$('topnav').addEventListener('click',e=>{const t=e.target.closest('[data-page]');if(t){S.page=t.dataset.page;hash();draw()}});
+function toTab(t){S.page='results';S.tab=t;S.pg=1;S.sel=null;S.f={t:'ALL',c:'ALL',g:''};hash();draw()}
+$('rtabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)toTab(t.dataset.tab)});
+function pickRow(id){S.sel=id;$('view').querySelectorAll('tr[data-sel]').forEach(x=>x.classList.toggle('on',+x.dataset.sel===id));if($('side'))$('side').innerHTML=profile(DS()[id])}
+function goRow(id){
+  S.ap=[id,Math.floor(Math.max(0,alsOf(DS()[id]).findIndex(x=>x.id===S.sel))/ALS)+1];
+  const old=S.sel,i=byPh(filt(qA())).findIndex(x=>x.id===id),pg=Math.floor(i/PER)+1;
+  if(i>=0&&pg!==S.pg){const y=$('side').getBoundingClientRect().top;S.pg=pg;S.sel=id;draw();scrollBy(0,$('side').getBoundingClientRect().top-y)}
+  else pickRow(id);
+  const b=$('side').querySelector(`tr[data-go="${old}"]`);if(b)b.focus({preventScroll:true});
+}
+const setPap=on=>{S.pap=on;S.sel=null;S.pg=1;draw()};
+$('papbox').addEventListener('click',e=>{if(e.target.closest('[data-papinfo]')){papDlg();return}const t=e.target.closest('[data-pap]');if(t)setPap(t.dataset.pap==='1')});
+$('view').addEventListener('click',e=>{
+  const p=e.target.closest('[data-ap]');if(p){if(!p.disabled){S.ap=[S.sel,+p.dataset.ap];const id=p.id;$('side').innerHTML=profile(DS()[S.sel]);const b=$(id)&&!$(id).disabled?$(id):$('ap-'+S.ap[1]);if(b)b.focus({preventScroll:true})}return}
+  const g=e.target.closest('tr[data-go]');if(g){if(!getSelection().toString())goRow(+g.dataset.go);return}
+  const t=e.target.closest('[data-pap],[data-prof],[data-tab],[data-sub],[data-ms],[data-sel]');if(!t)return;
+  if(t.dataset.pap)setPap(t.dataset.pap==='1');
+  else if(t.dataset.prof){S.prof=t.dataset.prof==='1';draw();const f=$(S.prof?'prof-x':'proft');if(f)f.focus({preventScroll:true})}
+  else if(t.dataset.ms){S.msub=t.dataset.ms;S.pg=1;draw()}
+  else if(t.dataset.sub){S.sub=t.dataset.sub;draw()}
+  else if(t.dataset.tab)toTab(t.dataset.tab);
+  else if(!getSelection().toString())pickRow(+t.dataset.sel);
+});
+$('view').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;if(e.target.matches('tr[data-sel]')){e.preventDefault();pickRow(+e.target.dataset.sel)}else if(e.target.matches('tr[data-go]')){e.preventDefault();goRow(+e.target.dataset.go)}});
+$('view').addEventListener('change',e=>{if(e.target.id==='m-ph'){S.mph=e.target.value;draw();return}
+  if(e.target.id==='pl-c'){PL.cat=e.target.value;PL.pg=1;phUpdate();return}if(e.target.dataset.f){S.f[e.target.dataset.f]=e.target.value;S.pg=1;draw()}});
+function papDlg(){const l=L();$('papdlg').innerHTML=`<div class="dh"><h2 class="dt" id="pt">${l.papT}</h2><button class="x" data-close aria-label="${l.close}">×</button></div><div class="dbody">${l.papA}<h3>${l.on}${l.rec}</h3><p>${l.papOn}</p><h3>${l.off}</h3><p>${l.papOff}</p><p class="dcite">${l.cite} <a href="${DOI}" target="_blank" rel="noopener">doi:10.1093/bib/bbae549</a></p></div>`;$('papdlg').showModal()}
+$('papdlg').addEventListener('click',e=>{if(e.target===$('papdlg')||e.target.closest('[data-close]'))$('papdlg').close()});
+const openForm=m=>{F.mode=m;F.err={};F.done=false;dlg();$('dlg').showModal()};
+function tip(e){
+  const r=e.target.closest('[data-bar]'),t=$('tip');if(!t)return;if(!r){t.hidden=true;return}
+  const [p,i]=r.dataset.bar.split('|'),x=MT[p][+i],f=r.closest('.tc').getBoundingClientRect();
+  t.innerHTML=`<b>${esc(tis(x[0]))}</b><br>P = ${P(x[3])}<br>β = ${x[1]} (SE ${x[2]})<br>${+x[3]<=THR?L().magma.sig:L().magma.ns}`;t.hidden=false;
+  t.style.left=Math.max(4,Math.min(e.clientX-f.left+14,f.width-t.offsetWidth-4))+'px';t.style.top=(e.clientY-f.top+14)+'px';
+}
+$('view').addEventListener('mousemove',tip);
+$('view').addEventListener('mouseleave',()=>{if($('tip'))$('tip').hidden=true});
+$('contact-btn').addEventListener('click',()=>openForm('contact'));
+$('req-btn').addEventListener('click',()=>openForm('request'));
+document.querySelector('main').addEventListener('click',e=>{
+  if(e.target.closest('[data-req]'))openForm('request');
+  const r=e.target.closest('[data-pr]'),v=e.target.closest('[data-pv]');
+  const k=e.target.closest('[data-rp]');
+  if(k&&!k.disabled){S.pg=+k.dataset.rp;S.sel=null;const id=k.id;draw();const b=$(id)&&!$(id).disabled?$(id):$('rp-'+S.pg);if(b)b.focus({preventScroll:true});$('rtabs').scrollIntoView({block:'nearest'})}
+  const g=e.target.closest('[data-pg]');
+  if(g&&!g.disabled){PL.pg=+g.dataset.pg;const id=g.id;phUpdate();const b=$(id)&&!$(id).disabled?$(id):$('pg-'+PL.pg);if(b)b.focus({preventScroll:true});$('pl-q').scrollIntoView({block:'nearest'})}
+  if(r){F.ph=r.dataset.pr;openForm('request')}
+  if(v)run(lab('phenotype',v.dataset.pv),['phenotype',v.dataset.pv]);
+});
+$('view').addEventListener('input',e=>{if(e.target.id==='pl-q'){PL.q=e.target.value;PL.pg=1;phUpdate()}
+  else if(e.target.id==='f-g'&&!e.isComposing){const p=e.target.selectionStart;S.f.g=e.target.value;S.pg=1;S.sel=null;draw();const i=$('f-g');if(i){i.focus();i.setSelectionRange(p,p)}}});
+$('dlg').addEventListener('click',e=>{
+  if(e.target===$('dlg')){$('dlg').close();return}
+  const t=e.target.closest('[data-close],[data-phec],[data-untis],[data-ccopy]');if(!t)return;
+  if('close' in t.dataset)$('dlg').close();
+  else if(t.dataset.phec){F.ph=t.dataset.phec;F.done=false;dlg();$('c-ph').focus()}
+  else if(t.dataset.untis){F.tis=F.tis.filter(x=>x!==t.dataset.untis);F.done=false;dlg()}
+  else if('ccopy' in t.dataset){const ok=b=>t.textContent=b?L().copied:L().copyFail;try{navigator.clipboard.writeText(ctext()).then(()=>ok(true),()=>ok(false))}catch(_){ok(false)}}
+});
+$('dlg').addEventListener('input',e=>{const m={'c-mail':'mail','c-subj':'subj','c-body':'body','c-ph':'ph','c-tf':'tf'}[e.target.id];if(!m)return;F[m]=e.target.value;
+  if(m==='ph'){const h=phSug();$('psug').innerHTML=h;$('psug').hidden=!h;$('ph-note').innerHTML=phNote()}
+  if(m==='tf')$('tl').innerHTML=tisList()});
+$('dlg').addEventListener('change',e=>{const t=e.target.dataset.tis;if(!t)return;F.tis=e.target.checked?[...F.tis,t]:F.tis.filter(x=>x!==t);$('chips').innerHTML=chips();$('ms-s').textContent=F.tis.length?L().chosen.replace('{n}',F.tis.length):L().choose});
+$('dlg').addEventListener('toggle',e=>{if(e.target.id==='ms')F.open=e.target.open},true);
+$('dlg').addEventListener('submit',e=>{e.preventDefault();check()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='workflow'||h==='methods'||h==='phecodes')S.page=h;else if(S.q&&tabsNow().includes(h)){S.page='results';S.tab=h}else{hash();return}draw()});
+{const h=location.hash.slice(1);if(h==='methods'||h==='phecodes')S.page=h}
+chrome();draw();
+</script>
+</body>
+</html>
